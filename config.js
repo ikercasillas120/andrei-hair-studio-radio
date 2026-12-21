@@ -1,17 +1,17 @@
 /**
  * Configurația radioului tău online (Andrei Hair Studio — 24/7).
- * Combină 3 stiluri într-un singur radio web sincronizat, 100% legal (CC BY 4.0):
- *   • Smooth Lounge (inspiratie Vanilla Radio Smooth)
- *   • UK Dance / Groove (house, disco-house, club electronic)
- *   • Cuba & Latin (salsa, Latin jazz, bossa & percuție tropicală)
+ * 108 piese unice (~7 ore rotație fără repetiții), 100% legal (CC BY 4.0):
+ *   • Smooth Lounge (36 piese • ~2h 28m — inspirație Vanilla Radio Smooth)
+ *   • UK Dance / Groove (36 piese • ~2h 23m — house, disco & electronic)
+ *   • Cuba & Latin (36 piese • ~2h 05m — salsa, Latin jazz, bossa & percuție)
  */
 window.RADIO_CONFIG = {
   name: "Andrei Hair Studio",
   tagline: "Smooth Lounge • UK Dance • Cuba Vibes",
-  genre: "Smooth • UK Dance • Cuba",
+  genre: "108 piese • ~7h fără repetiții",
   frequencyLabel: "ANDREI HAIR STUDIO • 24/7",
   description:
-    "Mix continuu 24/7 cu Smooth Lounge relaxant, UK Dance energic și ritmuri calde din Cuba & America Latină — 100% legal, fără reclame, licență deschisă CC BY 4.0.",
+    "Mix continuu 24/7 cu 108 piese (~7 ore de muzică unică): Smooth Lounge relaxant, UK Dance energic și ritmuri calde din Cuba & America Latină — 100% legal, fără reclame, licență deschisă CC BY 4.0.",
 
   // Opțional: dacă vrei vreodată să treci pe un server extern (AzuraCast / Icecast),
   // completează streamUrl. Cât timp e gol, playerul rulează playlist-ul sincronizat de mai jos.
@@ -26,13 +26,13 @@ window.RADIO_CONFIG = {
 
   // Canale / Moduri disponibile direct în player
   channels: [
-    { id: "mix", label: "Mix 24/7", desc: "Smooth • Cuba • UK Dance" },
-    { id: "smooth", label: "Smooth", desc: "Smooth Lounge & Jazz" },
-    { id: "dance", label: "UK Dance", desc: "House, Disco & Groove" },
-    { id: "cuba", label: "Cuba", desc: "Salsa, Latin Jazz & Bossa" },
+    { id: "mix", label: "Mix 24/7", desc: "108 piese • ~7h" },
+    { id: "smooth", label: "Smooth", desc: "36 piese • Lounge" },
+    { id: "dance", label: "UK Dance", desc: "36 piese • Club" },
+    { id: "cuba", label: "Cuba", desc: "36 piese • Latin" },
   ],
 
-  // 30 de piese (~2 ore rotație fără repetiții), intercalate Smooth → Cuba → UK Dance
+  // 108 piese (~6.93 ore rotație continuă fără repetiții), intercalate Smooth → Cuba → UK Dance
   playlist: [
     { title: "Airport Lounge", artist: "Kevin MacLeod", style: "smooth", duration: 308, bpm: 129, file: "Airport Lounge.mp3" },
     { title: "Cuban Sandwich", artist: "Kevin MacLeod", style: "cuba", duration: 195, bpm: 80, file: "Cuban Sandwich.mp3" },
@@ -60,10 +60,88 @@ window.RADIO_CONFIG = {
     { title: "Overcast", artist: "Kevin MacLeod", style: "dance", duration: 228, bpm: 120, file: "Overcast.mp3" },
     { title: "Chill Wave", artist: "Kevin MacLeod", style: "smooth", duration: 240, bpm: 100, file: "Chill Wave.mp3" },
     { title: "Casa Bossa Nova", artist: "Kevin MacLeod", style: "cuba", duration: 242, bpm: 116, file: "Casa Bossa Nova.mp3" },
-    { title: "Chill", artist: "Kevin MacLeod", style: "dance", duration: 231, bpm: 120, file: "Chill.mp3" },
+    { title: "Funky Chunk", artist: "Kevin MacLeod", style: "dance", duration: 239, bpm: 115, file: "Funky Chunk.mp3" },
     { title: "Lobby Time", artist: "Kevin MacLeod", style: "smooth", duration: 193, bpm: 128, file: "Lobby Time.mp3" },
     { title: "Bossa Antigua", artist: "Kevin MacLeod", style: "cuba", duration: 283, bpm: 70, file: "Bossa Antigua.mp3" },
-    { title: "Funky Chunk", artist: "Kevin MacLeod", style: "dance", duration: 239, bpm: 115, file: "Funky Chunk.mp3" },
+    { title: "Ethernight Club", artist: "Kevin MacLeod", style: "dance", duration: 306, bpm: 117, file: "Ethernight Club.mp3" },
+    { title: "Space Jazz", artist: "Kevin MacLeod", style: "smooth", duration: 370, bpm: 89, file: "Space Jazz.mp3" },
+    { title: "BossaBossa", artist: "Kevin MacLeod", style: "cuba", duration: 167, bpm: 77, file: "BossaBossa.mp3" },
+    { title: "Newer Wave", artist: "Kevin MacLeod", style: "dance", duration: 175, bpm: 110, file: "Newer Wave.mp3" },
+    { title: "Slow Jam", artist: "Kevin MacLeod", style: "smooth", duration: 266, bpm: 75, file: "Slow Jam.mp3" },
+    { title: "Verano Sensual", artist: "Kevin MacLeod", style: "cuba", duration: 301, bpm: 103, file: "Verano Sensual.mp3" },
+    { title: "Raving Energy", artist: "Kevin MacLeod", style: "dance", duration: 268, bpm: 122, file: "Raving Energy.mp3" },
+    { title: "Leopard Print Elevator", artist: "Kevin MacLeod", style: "smooth", duration: 328, bpm: 100, file: "Leopard Print Elevator.mp3" },
+    { title: "Del Rio Bravo", artist: "Kevin MacLeod", style: "cuba", duration: 204, bpm: 120, file: "Del Rio Bravo.mp3" },
+    { title: "Beauty Flow", artist: "Kevin MacLeod", style: "dance", duration: 433, bpm: 108, file: "Beauty Flow.mp3" },
+    { title: "Too Cool", artist: "Kevin MacLeod", style: "smooth", duration: 182, bpm: 80, file: "Too Cool.mp3" },
+    { title: "Wepa", artist: "Kevin MacLeod", style: "cuba", duration: 195, bpm: 120, file: "Wepa.mp3" },
+    { title: "Dream Catcher", artist: "Kevin MacLeod", style: "dance", duration: 377, bpm: 70, file: "Dream Catcher.mp3" },
+    { title: "Study And Relax", artist: "Kevin MacLeod", style: "smooth", duration: 223, bpm: 72, file: "Study And Relax.mp3" },
+    { title: "Carnivale Intrigue", artist: "Kevin MacLeod", style: "cuba", duration: 200, bpm: 95, file: "Carnivale Intrigue.mp3" },
+    { title: "Laserpack", artist: "Kevin MacLeod", style: "dance", duration: 186, bpm: 128, file: "Laserpack.mp3" },
+    { title: "Apero Hour", artist: "Kevin MacLeod", style: "smooth", duration: 283, bpm: 140, file: "Apero Hour.mp3" },
+    { title: "Beachfront Celebration", artist: "Kevin MacLeod", style: "cuba", duration: 187, bpm: 120, file: "Beachfront Celebration.mp3" },
+    { title: "Getting it Done", artist: "Kevin MacLeod", style: "dance", duration: 210, bpm: 135, file: "Getting it Done.mp3" },
+    { title: "Zazie", artist: "Kevin MacLeod", style: "smooth", duration: 213, bpm: 90, file: "Zazie.mp3" },
+    { title: "No Frills Cumbia", artist: "Kevin MacLeod", style: "cuba", duration: 207, bpm: 96, file: "CumbiaNoFrillsFaster.mp3" },
+    { title: "Laser Groove", artist: "Kevin MacLeod", style: "dance", duration: 168, bpm: 140, file: "Laser Groove.mp3" },
+    { title: "Poppers and Prosecco", artist: "Kevin MacLeod", style: "smooth", duration: 194, bpm: 70, file: "Poppers and Prosecco.mp3" },
+    { title: "No Frills Comparsa", artist: "Kevin MacLeod", style: "cuba", duration: 160, bpm: 115, file: "Comparsa.mp3" },
+    { title: "Digital Lemonade", artist: "Kevin MacLeod", style: "dance", duration: 180, bpm: 120, file: "Digital Lemonade.mp3" },
+    { title: "In Your Arms", artist: "Kevin MacLeod", style: "smooth", duration: 169, bpm: 98, file: "In Your Arms.mp3" },
+    { title: "Laid Back Guitars", artist: "Kevin MacLeod", style: "cuba", duration: 244, bpm: 85, file: "Laid Back Guitars.mp3" },
+    { title: "Voltaic", artist: "Kevin MacLeod", style: "dance", duration: 196, bpm: 120, file: "Voltaic.mp3" },
+    { title: "Hep Cats", artist: "Kevin MacLeod", style: "smooth", duration: 251, bpm: 90, file: "Hep Cats.mp3" },
+    { title: "Peppy Pepe", artist: "Kevin MacLeod", style: "cuba", duration: 159, bpm: 124, file: "Peppy Pepe.mp3" },
+    { title: "Cut and Dry", artist: "Kevin MacLeod", style: "dance", duration: 222, bpm: 122, file: "Cut and Dry.mp3" },
+    { title: "George Street Shuffle", artist: "Kevin MacLeod", style: "smooth", duration: 268, bpm: 153, file: "George Street Shuffle.mp3" },
+    { title: "Hackbeat", artist: "Kevin MacLeod", style: "cuba", duration: 242, bpm: 80, file: "Hackbeat.mp3" },
+    { title: "Cut and Run", artist: "Kevin MacLeod", style: "dance", duration: 215, bpm: 109, file: "Cut and Run.mp3" },
+    { title: "Local Forecast - Elevator", artist: "Kevin MacLeod", style: "smooth", duration: 189, bpm: 82, file: "Local Forecast - Elevator.mp3" },
+    { title: "Chee Zee Beach", artist: "Kevin MacLeod", style: "cuba", duration: 203, bpm: 85, file: "Chee Zee Beach.mp3" },
+    { title: "Cipher", artist: "Kevin MacLeod", style: "dance", duration: 231, bpm: 150, file: "Cipher2.mp3" },
+    { title: "Local Forecast - Slower", artist: "Kevin MacLeod", style: "smooth", duration: 200, bpm: 77, file: "Local Forecast - Slower.mp3" },
+    { title: "Tango de Manzana", artist: "Kevin MacLeod", style: "cuba", duration: 182, bpm: 127, file: "Tango de Manzana.mp3" },
+    { title: "Future Cha Cha", artist: "Kevin MacLeod", style: "dance", duration: 278, bpm: 140, file: "Future Cha Cha.mp3" },
+    { title: "Sidewalk Shade - slower", artist: "Kevin MacLeod", style: "smooth", duration: 183, bpm: 110, file: "Sidewalk Shade - slower.mp3" },
+    { title: "Whimsy Groove", artist: "Kevin MacLeod", style: "cuba", duration: 261, bpm: 105, file: "Whimsy Groove.mp3" },
+    { title: "Cut Trance", artist: "Kevin MacLeod", style: "dance", duration: 220, bpm: 110, file: "Cut Trance.mp3" },
+    { title: "Groove Grove", artist: "Kevin MacLeod", style: "smooth", duration: 206, bpm: 70, file: "Groove Grove.mp3" },
+    { title: "Kumasi Groove (plus flugelhorn)", artist: "Kevin MacLeod", style: "cuba", duration: 224, bpm: 110, file: "Kumasi Groove Flugelhorn.mp3" },
+    { title: "Dance Monster", artist: "Kevin MacLeod", style: "dance", duration: 200, bpm: 120, file: "Dance Monster.mp3" },
+    { title: "Cool Vibes", artist: "Kevin MacLeod", style: "smooth", duration: 218, bpm: 83, file: "Cool Vibes.mp3" },
+    { title: "Adding the Sun", artist: "Kevin MacLeod", style: "cuba", duration: 176, bpm: 90, file: "Adding the Sun.mp3" },
+    { title: "Shiny Tech", artist: "Kevin MacLeod", style: "dance", duration: 223, bpm: 138, file: "Shiny Tech.mp3" },
+    { title: "Kool Kats", artist: "Kevin MacLeod", style: "smooth", duration: 201, bpm: 113, file: "Kool Kats.mp3" },
+    { title: "Bumba Crossing", artist: "Kevin MacLeod", style: "cuba", duration: 277, bpm: 92, file: "Bumba Crossing.mp3" },
+    { title: "Who Likes to Party", artist: "Kevin MacLeod", style: "dance", duration: 257, bpm: 117, file: "Who Likes to Party.mp3" },
+    { title: "Backed Vibes (clean)", artist: "Kevin MacLeod", style: "smooth", duration: 228, bpm: 103, file: "Backed Vibes Clean.mp3" },
+    { title: "Slow Heat", artist: "Kevin MacLeod", style: "cuba", duration: 222, bpm: 58, file: "Slow Heat.mp3" },
+    { title: "Aurea Carmina", artist: "Kevin MacLeod", style: "dance", duration: 211, bpm: 115, file: "Aurea Carmina.mp3" },
+    { title: "Acid Trumpet", artist: "Kevin MacLeod", style: "smooth", duration: 208, bpm: 110, file: "AcidJazz.mp3" },
+    { title: "Dubakupado", artist: "Kevin MacLeod", style: "cuba", duration: 213, bpm: 115, file: "Dubakupado.mp3" },
+    { title: "Ether Disco", artist: "Kevin MacLeod", style: "dance", duration: 176, bpm: 120, file: "Ether Disco.mp3" },
+    { title: "Dispersion Relation", artist: "Kevin MacLeod", style: "smooth", duration: 244, bpm: 103, file: "Dispersion Relation.mp3" },
+    { title: "Tafi Maradi no voice", artist: "Kevin MacLeod", style: "cuba", duration: 159, bpm: 133, file: "Tafi Maradi no voice.mp3" },
+    { title: "Stringed Disco", artist: "Kevin MacLeod", style: "dance", duration: 175, bpm: 118, file: "Stringed Disco.mp3" },
+    { title: "Long Stroll", artist: "Kevin MacLeod", style: "smooth", duration: 255, bpm: 98, file: "Long Stroll.mp3" },
+    { title: "Accralate", artist: "Kevin MacLeod", style: "cuba", duration: 305, bpm: 78, file: "Accralate.mp3" },
+    { title: "Enter the Party", artist: "Kevin MacLeod", style: "dance", duration: 188, bpm: 120, file: "Enter the Party.mp3" },
+    { title: "Eternity", artist: "Kevin MacLeod", style: "smooth", duration: 198, bpm: 100, file: "Eternity.mp3" },
+    { title: "Sunday Dub", artist: "Kevin MacLeod", style: "cuba", duration: 209, bpm: 102, file: "Sunday Dub.mp3" },
+    { title: "Your Call", artist: "Kevin MacLeod", style: "dance", duration: 224, bpm: 120, file: "Your Call.mp3" },
+    { title: "Inspired", artist: "Kevin MacLeod", style: "smooth", duration: 286, bpm: 120, file: "Inspired.mp3" },
+    { title: "Blue Ska", artist: "Kevin MacLeod", style: "cuba", duration: 146, bpm: 110, file: "Blue Ska.mp3" },
+    { title: "Miami Viceroy", artist: "Kevin MacLeod", style: "dance", duration: 268, bpm: 124, file: "Miami Viceroy.mp3" },
+    { title: "Limit 70", artist: "Kevin MacLeod", style: "smooth", duration: 302, bpm: 103, file: "Limit 70.mp3" },
+    { title: "Upbeat Forever", artist: "Kevin MacLeod", style: "cuba", duration: 195, bpm: 164, file: "Upbeat Forever.mp3" },
+    { title: "Funky Boxstep", artist: "Kevin MacLeod", style: "dance", duration: 316, bpm: 95, file: "Funky Boxstep .mp3" },
+    { title: "Deuces", artist: "Kevin MacLeod", style: "smooth", duration: 191, bpm: 190, file: "Deuces.mp3" },
+    { title: "Digya", artist: "Kevin MacLeod", style: "cuba", duration: 167, bpm: 94, file: "Digya.mp3" },
+    { title: "Celebration", artist: "Kevin MacLeod", style: "dance", duration: 278, bpm: 115, file: "Celebration.mp3" },
+    { title: "Crinoline Dreams", artist: "Kevin MacLeod", style: "smooth", duration: 246, bpm: 120, file: "Crinoline Dreams.mp3" },
+    { title: "Paradise Found", artist: "Kevin MacLeod", style: "cuba", duration: 187, bpm: 105, file: "Paradise_Found.mp3" },
+    { title: "Loopster", artist: "Kevin MacLeod", style: "dance", duration: 182, bpm: 108, file: "Loopster.mp3" },
   ],
 
   artworkUrl: "assets/cover.svg",
