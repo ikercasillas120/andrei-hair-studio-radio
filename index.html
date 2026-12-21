@@ -4,8 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Andrei Hair Studio — Radio Online 24/7</title>
-  <meta name="description" content="Andrei Hair Studio — radio online 24/7, mix Smooth Lounge, UK Dance & Cuba Vibes cu muzică licențiată CC BY 4.0." />
-  <meta name="theme-color" content="#0f0f1e" />
+  <meta name="description" content="Andrei Hair Studio — radio online 24/7, super simplu: apeși Play și asculți." />
+  <meta name="theme-color" content="#060b0e" />
   <link rel="icon" href="assets/cover.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,197 +16,148 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="ambient" aria-hidden="true">
-    <div class="ambient-orb orb-a"></div>
-    <div class="ambient-orb orb-b"></div>
-    <div class="ambient-grid"></div>
+  <!-- Radio Garden-inspired deep space & glowing signal globe -->
+  <div class="rg-backdrop" aria-hidden="true">
+    <div class="rg-stars"></div>
+    <div class="rg-globe">
+      <div class="rg-globe-grid"></div>
+      <div class="rg-orbit rg-orbit-1"></div>
+      <div class="rg-orbit rg-orbit-2"></div>
+      <div class="rg-node-pulse"></div>
+      <div class="rg-node"></div>
+    </div>
   </div>
 
-  <main class="shell">
-    <!-- Top bar -->
-    <header class="topbar">
-      <div class="brand">
-        <span class="brand-dot" id="brandDot"></span>
-        <span class="brand-label" id="frequencyLabel">ANDREI HAIR STUDIO • 24/7</span>
+  <main class="rg-shell">
+    <!-- Minimal Top Bar -->
+    <header class="rg-topbar">
+      <div class="rg-brand">
+        <span class="rg-live-dot" id="brandDot"></span>
+        <span class="rg-brand-text" id="frequencyLabel">ANDREI HAIR STUDIO • LIVE</span>
       </div>
-      <div class="topbar-actions">
-        <button class="chip-btn" id="sleepBtn" type="button" title="Oprire automată">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <div class="rg-top-right">
+        <span class="rg-clock" id="localClock" title="Ora locală">--:--</span>
+        <button class="rg-chip" id="sleepBtn" type="button" title="Oprire automată">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
           </svg>
           <span id="sleepLabel">Timer</span>
         </button>
-        <button class="chip-btn" id="shareBtn" type="button" title="Distribuie radioul">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <button class="rg-chip" id="shareBtn" type="button" title="Distribuie radioul">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
           </svg>
           <span>Share</span>
         </button>
+        <button class="rg-chip" id="creditsToggleBtn" type="button" title="Licențe & Credite muzică">
+          <span>CC</span>
+        </button>
       </div>
     </header>
 
-    <!-- Main broadcast card -->
-    <section class="player-card" aria-label="Player radio">
-      <div class="player-hero">
-        <div class="artwork-wrap">
-          <img id="artwork" src="assets/cover.svg" alt="Copertă post radio" class="artwork" />
-          <div class="artwork-ring" aria-hidden="true"></div>
+    <!-- Center Stage: Minimalist Station Focus -->
+    <section class="rg-stage" aria-label="Stație radio">
+      <div class="rg-stage-status">
+        <span class="status-pill" id="statusPill" data-state="idle">
+          <span class="status-dot"></span>
+          <span id="statusText">Pregătit</span>
+        </span>
+      </div>
+
+      <h1 class="rg-station-title" id="stationName">Andrei Hair Studio</h1>
+      <p class="rg-station-sub" id="stationLocation">România • 24/7</p>
+
+      <button class="rg-hero-play" id="playBtn" type="button" aria-label="Pornește redarea">
+        <svg class="icon-play" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+          <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
+        </svg>
+        <svg class="icon-pause" viewBox="0 0 24 24" width="32" height="32" fill="currentColor" aria-hidden="true">
+          <rect x="6" y="5" width="4.5" height="14" rx="1.5"/>
+          <rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/>
+        </svg>
+        <span class="spinner" aria-hidden="true"></span>
+      </button>
+
+      <p class="rg-hint" id="heroHint">Apasă Play pentru a asculta</p>
+    </section>
+
+    <!-- Setup notice shown only when neither streamUrl nor playlist is configured -->
+    <div class="setup-banner" id="setupBanner" hidden>
+      <strong>Sursă audio neconfigurată.</strong> Adaugă un <code>playlist</code> sau <code>streamUrl</code> în <code>config.js</code>.
+    </div>
+
+    <!-- Bottom Floating Player Bar (Radio Garden Style) -->
+    <section class="rg-dock" aria-label="Player">
+      <div class="rg-dock-top">
+        <div class="rg-track-meta">
+          <div class="rg-track-kicker">
+            <span id="genreTag">144 piese • ~9h nonstop</span>
+            <span class="vocal-badge" id="vocalBadge" hidden>VOCAL</span>
+            <button class="sync-pill" id="syncLiveBtn" type="button" hidden title="Revino la sincronizarea live 24/7">Revino LIVE</button>
+          </div>
+          <div class="rg-track-title" id="trackTitle">Apasă Play pentru a asculta</div>
+          <div class="rg-track-artist" id="trackArtist">Andrei Hair Studio • 24/7</div>
         </div>
 
-        <div class="meta-col">
-          <div class="status-row">
-            <span class="status-pill" id="statusPill" data-state="idle">
-              <span class="status-dot"></span>
-              <span id="statusText">Pregătit</span>
-            </span>
-            <span class="genre-tag" id="genreTag">Hits • Chill</span>
+        <div class="rg-dock-controls">
+          <div class="volume-control">
+            <button class="icon-btn" id="muteBtn" type="button" aria-label="Dezactivează sunetul" title="Mute (M)">
+              <svg class="icon-vol" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              </svg>
+              <svg class="icon-muted" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                <line x1="23" y1="9" x2="17" y2="15"/>
+                <line x1="17" y1="9" x2="23" y2="15"/>
+              </svg>
+            </button>
+            <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volum" />
+            <span class="volume-pct" id="volumePct">85%</span>
           </div>
 
-          <h1 class="station-name" id="stationName">Andrei Hair Studio</h1>
-          <p class="station-tagline" id="stationTagline">Smooth Lounge • UK Dance • Cuba Vibes</p>
-
-          <div class="now-playing" id="nowPlayingBox">
-            <div class="np-top">
-              <span class="np-kicker">Acum se difuzează</span>
-              <div class="np-badges">
-                <span class="style-badge" id="styleBadge" hidden>Smooth</span>
-                <button class="sync-pill" id="syncLiveBtn" type="button" hidden title="Revino la sincronizarea live 24/7">Revino LIVE</button>
-              </div>
-            </div>
-            <div class="np-title" id="trackTitle">Apasă Play pentru a asculta</div>
-            <div class="np-artist" id="trackArtist">Mix 24/7 • Smooth • UK Dance • Cuba</div>
-            <div class="np-progress" id="npProgressWrap" hidden>
-              <div class="np-progress-track">
-                <div class="np-progress-fill" id="npProgressFill"></div>
-              </div>
-              <div class="np-progress-meta">
-                <span id="npTimeCurrent">0:00</span>
-                <span id="npNext"></span>
-                <span id="npTimeTotal">0:00</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Channel / vibe switcher -->
-      <div class="channel-bar" id="channelTabs" role="tablist" aria-label="Canale muzicale" hidden></div>
-
-      <!-- Visualizer -->
-      <div class="visualizer-wrap" aria-hidden="true">
-        <canvas id="visualizer"></canvas>
-      </div>
-
-      <!-- Setup notice shown only when neither streamUrl nor playlist is configured -->
-      <div class="setup-banner" id="setupBanner" hidden>
-        <div class="setup-banner-icon">i</div>
-        <div class="setup-banner-text">
-          <strong>Sursă audio neconfigurată încă.</strong>
-          Deschide <code>config.js</code> și adaugă un <code>playlist</code> sau un link la <code>streamUrl</code>.
-          Vezi <code>README.md</code> pentru ghidul pas cu pas.
-        </div>
-      </div>
-
-      <!-- Transport controls -->
-      <div class="controls">
-        <button class="play-btn" id="playBtn" type="button" aria-label="Pornește redarea">
-          <svg class="icon-play" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-            <path d="M8 5.14v13.72a1 1 0 0 0 1.52.85l11-6.86a1 1 0 0 0 0-1.7l-11-6.86A1 1 0 0 0 8 5.14z"/>
-          </svg>
-          <svg class="icon-pause" viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true">
-            <rect x="6" y="5" width="4.5" height="14" rx="1.5"/>
-            <rect x="13.5" y="5" width="4.5" height="14" rx="1.5"/>
-          </svg>
-          <span class="spinner" aria-hidden="true"></span>
-        </button>
-
-        <div class="volume-control">
-          <button class="icon-btn" id="muteBtn" type="button" aria-label="Dezactivează sunetul" title="Mute (M)">
-            <svg class="icon-vol" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-            </svg>
-            <svg class="icon-muted" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-              <line x1="23" y1="9" x2="17" y2="15"/>
-              <line x1="17" y1="9" x2="23" y2="15"/>
+          <button class="icon-btn" id="skipBtn" type="button" title="Următoarea piesă (N)" aria-label="Următoarea piesă" hidden>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M5 5.6v12.8a1 1 0 0 0 1.54.84l9.1-6.4a1 1 0 0 0 0-1.68l-9.1-6.4A1 1 0 0 0 5 5.6z"/>
+              <rect x="17" y="5" width="2.4" height="14" rx="1"/>
             </svg>
           </button>
-          <input
-            id="volumeSlider"
-            type="range"
-            min="0"
-            max="1"
-            step="0.01"
-            value="0.8"
-            aria-label="Volum"
-          />
-          <span class="volume-pct" id="volumePct">80%</span>
+
+          <button class="icon-btn" id="copyStreamBtn" type="button" title="Copiază link" aria-label="Copiază link">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+          </button>
         </div>
-
-        <button class="icon-btn" id="skipBtn" type="button" title="Următoarea piesă (N)" aria-label="Următoarea piesă" hidden>
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-            <path d="M5 5.6v12.8a1 1 0 0 0 1.54.84l9.1-6.4a1 1 0 0 0 0-1.68l-9.1-6.4A1 1 0 0 0 5 5.6z"/>
-            <rect x="17" y="5" width="2.4" height="14" rx="1"/>
-          </svg>
-        </button>
-
-        <button class="icon-btn" id="copyStreamBtn" type="button" title="Copiază link" aria-label="Copiază link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-          </svg>
-        </button>
       </div>
 
-      <p class="station-desc" id="stationDesc"></p>
+      <div class="rg-progress" id="npProgressWrap" hidden>
+        <div class="rg-progress-track">
+          <div class="rg-progress-fill" id="npProgressFill"></div>
+        </div>
+        <div class="rg-progress-meta">
+          <span id="npTimeCurrent">0:00</span>
+          <span id="npNext"></span>
+          <span id="npTimeTotal">0:00</span>
+        </div>
+      </div>
 
       <div class="social-row" id="socialRow" hidden></div>
     </section>
 
-    <!-- Lower info grid -->
-    <div class="info-grid">
-      <section class="panel" id="historyPanel">
-        <div class="panel-head">
-          <h2>Recent difuzate</h2>
-          <span class="panel-meta" id="historyCount">Sesiune curentă</span>
-        </div>
-        <ul class="history-list" id="historyList">
-          <li class="history-empty">Piesele apărute în timpul sesiunii vor fi listate aici.</li>
-        </ul>
-      </section>
-
-      <section class="panel" id="schedulePanel">
-        <div class="panel-head">
-          <h2>Program 24/7</h2>
-          <span class="panel-meta">Smooth × Dance × Cuba</span>
-        </div>
-        <ul class="schedule-list" id="scheduleList"></ul>
-      </section>
-    </div>
-
-    <!-- Legal / CC Attribution credits -->
-    <section class="panel credits-panel" id="creditsPanel" hidden>
-      <div class="panel-head">
-        <h2>Licențe &amp; Credite muzică</h2>
-        <span class="panel-meta">100% Legal • CC BY 4.0</span>
+    <!-- Collapsible CC Credits Drawer -->
+    <section class="rg-credits-drawer" id="creditsPanel" hidden>
+      <div class="rg-credits-head">
+        <span>Licențe &amp; Credite muzică (100% Legal • CC BY)</span>
+        <button class="rg-close-btn" id="creditsCloseBtn" type="button" aria-label="Închide">✕</button>
       </div>
-      <p class="credits-note">
-        Acest post difuzează exclusiv muzică licențiată deschis (Creative Commons Attribution 4.0 — utilizare comercială permisă cu atribuire), combinând stilurile Smooth Lounge, UK Dance și Cuba &amp; Latin fără a retransmite posturi comerciale protejate de drepturi de autor.
-      </p>
       <ul class="credits-list" id="creditsList"></ul>
     </section>
-
-    <footer class="footer">
-      <span id="footerName">Andrei Hair Studio</span>
-      <span class="footer-sep">•</span>
-      <span class="shortcuts-hint"><kbd>Space</kbd> Play/Pause &nbsp; <kbd>N</kbd> Skip &nbsp; <kbd>M</kbd> Mute</span>
-    </footer>
   </main>
 
-  <!-- Sleep timer popover -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <audio id="audio" preload="none"></audio>
