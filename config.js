@@ -1,49 +1,76 @@
 /**
- * Configurația radioului tău online (un singur canal 24/7).
- * Editează doar acest fișier ca să personalizezi numele, stream-ul și creditele CC.
+ * Configurația radioului tău online (Andrei Hair Studio — 24/7).
+ * Combină 3 stiluri într-un singur radio web sincronizat, 100% legal (CC BY 4.0):
+ *   • Smooth Lounge (inspiratie Vanilla Radio Smooth)
+ *   • UK Dance / Groove (house, disco-house, club electronic)
+ *   • Cuba & Latin (salsa, Latin jazz, bossa & percuție tropicală)
  */
 window.RADIO_CONFIG = {
-  // Identitate radio (schimbă numele oricând dorești)
   name: "Andrei Hair Studio",
-  tagline: "Smooth Lounge by day • Deep Dance by night",
-  genre: "Smooth Jazz • Lounge • Deep House • Dance",
+  tagline: "Smooth Lounge • UK Dance • Cuba Vibes",
+  genre: "Smooth • UK Dance • Cuba",
   frequencyLabel: "ANDREI HAIR STUDIO • 24/7",
   description:
-    "Smooth Lounge ziua, Deep House & Dance seara — difuzat non-stop 24/7, exclusiv cu muzică cu licență deschisă (CC0 / CC BY).",
+    "Mix continuu 24/7 cu Smooth Lounge relaxant, UK Dance energic și ritmuri calde din Cuba & America Latină — 100% legal, fără reclame, licență deschisă CC BY 4.0.",
 
-  // URL-ul stream-ului audio (MP3 / AAC).
-  // Exemplu Zeno.fm: "https://stream.zeno.fm/CODUL_TAU"
-  // Lasă gol ("") până îți creezi contul pe Zeno.fm / Caster.fm.
+  // Opțional: dacă vrei vreodată să treci pe un server extern (AzuraCast / Icecast),
+  // completează streamUrl. Cât timp e gol, playerul rulează playlist-ul sincronizat de mai jos.
   streamUrl: "",
-
-  // Opțional: link de rezervă (backup) dacă primul nu răspunde
   fallbackStreamUrl: "",
-
-  // Sursa pentru titlul piesei ("Now Playing"):
-  //   "auto"      -> detectează automat Zeno.fm din streamUrl
-  //   "zeno"      -> folosește Zeno.fm SSE (api.zeno.fm)
-  //   "icecast"   -> citește status-json.xsl de la un server Icecast
-  //   "azuracast" -> citește API-ul nowplaying AzuraCast
-  //   "none"      -> nu interoghează metadata, afișează tagline-ul
   metadataMode: "auto",
-
-  // Opțional: ID-ul Zeno.fm dacă e diferit de codul din streamUrl
   zenoMountId: "",
-
-  // Opțional: URL complet pentru metadata Icecast / AzuraCast
   metadataUrl: "",
 
-  // Coperta afișată în player și în controalele telefonului/PC
-  artworkUrl: "assets/cover.svg",
+  // Baza URL pentru fișierele audio CC BY 4.0 (Incompetech — acceptă căutare live pe secundă)
+  playlistBaseUrl: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/",
 
-  // Volum inițial (0.0 – 1.0)
+  // Canale / Moduri disponibile direct în player
+  channels: [
+    { id: "mix", label: "Mix 24/7", desc: "Smooth • Cuba • UK Dance" },
+    { id: "smooth", label: "Smooth", desc: "Smooth Lounge & Jazz" },
+    { id: "dance", label: "UK Dance", desc: "House, Disco & Groove" },
+    { id: "cuba", label: "Cuba", desc: "Salsa, Latin Jazz & Bossa" },
+  ],
+
+  // 30 de piese (~2 ore rotație fără repetiții), intercalate Smooth → Cuba → UK Dance
+  playlist: [
+    { title: "Airport Lounge", artist: "Kevin MacLeod", style: "smooth", duration: 308, bpm: 129, file: "Airport Lounge.mp3" },
+    { title: "Cuban Sandwich", artist: "Kevin MacLeod", style: "cuba", duration: 195, bpm: 80, file: "Cuban Sandwich.mp3" },
+    { title: "Brain Dance", artist: "Kevin MacLeod", style: "dance", duration: 215, bpm: 124, file: "Brain Dance.mp3" },
+    { title: "Backbay Lounge", artist: "Kevin MacLeod", style: "smooth", duration: 267, bpm: 120, file: "Backbay Lounge.mp3" },
+    { title: "No Frills Salsa", artist: "Kevin MacLeod", style: "cuba", duration: 167, bpm: 144, file: "No Frills Salsa.mp3" },
+    { title: "Disco Lounge", artist: "Kevin MacLeod", style: "dance", duration: 253, bpm: 109, file: "Disco Lounge.mp3" },
+    { title: "Smooth Lovin", artist: "Kevin MacLeod", style: "smooth", duration: 259, bpm: 75, file: "Smooth Lovin.mp3" },
+    { title: "Arroz Con Pollo", artist: "Kevin MacLeod", style: "cuba", duration: 162, bpm: 200, file: "Arroz Con Pollo.mp3" },
+    { title: "Realizer", artist: "Kevin MacLeod", style: "dance", duration: 310, bpm: 125, file: "Realizer.mp3" },
+    { title: "Vibing Over Venus", artist: "Kevin MacLeod", style: "smooth", duration: 411, bpm: 94, file: "Vibing Over Venus.mp3" },
+    { title: "Electro Cabello", artist: "Kevin MacLeod", style: "cuba", duration: 191, bpm: 117, file: "Electro Cabello.mp3" },
+    { title: "Disco Medusae", artist: "Kevin MacLeod", style: "dance", duration: 221, bpm: 115, file: "Disco Medusae.mp3" },
+    { title: "Jazz Brunch", artist: "Kevin MacLeod", style: "smooth", duration: 323, bpm: 100, file: "Jazz Brunch.mp3" },
+    { title: "Latin Industries", artist: "Kevin MacLeod", style: "cuba", duration: 201, bpm: 122, file: "Latin Industries.mp3" },
+    { title: "Disco con Tutti", artist: "Kevin MacLeod", style: "dance", duration: 236, bpm: 115, file: "Disco con Tutti.mp3" },
+    { title: "Ultralounge", artist: "Kevin MacLeod", style: "smooth", duration: 317, bpm: 100, file: "Ultralounge.mp3" },
+    { title: "Notanico Merengue", artist: "Kevin MacLeod", style: "cuba", duration: 181, bpm: 120, file: "Notanico Merengue.mp3" },
+    { title: "Cloud Dancer", artist: "Kevin MacLeod", style: "dance", duration: 220, bpm: 214, file: "Cloud Dancer.mp3" },
+    { title: "Night in Venice", artist: "Kevin MacLeod", style: "smooth", duration: 218, bpm: 114, file: "Night in Venice.mp3" },
+    { title: "Samba Isobel", artist: "Kevin MacLeod", style: "cuba", duration: 250, bpm: 95, file: "Samba Isobel.mp3" },
+    { title: "Hypnothis", artist: "Kevin MacLeod", style: "dance", duration: 283, bpm: 104, file: "Hypnothis.mp3" },
+    { title: "On Hold for You", artist: "Kevin MacLeod", style: "smooth", duration: 218, bpm: 115, file: "On Hold for You.mp3" },
+    { title: "Modern Jazz Samba", artist: "Kevin MacLeod", style: "cuba", duration: 249, bpm: 85, file: "Modern Jazz Samba.mp3" },
+    { title: "Overcast", artist: "Kevin MacLeod", style: "dance", duration: 228, bpm: 120, file: "Overcast.mp3" },
+    { title: "Chill Wave", artist: "Kevin MacLeod", style: "smooth", duration: 240, bpm: 100, file: "Chill Wave.mp3" },
+    { title: "Casa Bossa Nova", artist: "Kevin MacLeod", style: "cuba", duration: 242, bpm: 116, file: "Casa Bossa Nova.mp3" },
+    { title: "Chill", artist: "Kevin MacLeod", style: "dance", duration: 231, bpm: 120, file: "Chill.mp3" },
+    { title: "Lobby Time", artist: "Kevin MacLeod", style: "smooth", duration: 193, bpm: 128, file: "Lobby Time.mp3" },
+    { title: "Bossa Antigua", artist: "Kevin MacLeod", style: "cuba", duration: 283, bpm: 70, file: "Bossa Antigua.mp3" },
+    { title: "Funky Chunk", artist: "Kevin MacLeod", style: "dance", duration: 239, bpm: 115, file: "Funky Chunk.mp3" },
+  ],
+
+  artworkUrl: "assets/cover.svg",
   defaultVolume: 0.8,
 
-  // Activează analizor audio FFT real (doar dacă stream-ul permite CORS).
-  // Păstrează false pentru Zeno.fm / Caster.fm ca redarea să meargă mereu fără blocaje.
+  // Păstrează false pentru compatibilitate CORS garantată pe toate browserele/telefoanele
   enableCorsVisualizer: false,
-
-  demoLabel: "Mod previzualizare (nu ai setat încă streamUrl în config.js)",
 
   // Link-uri utile (lasă "" pentru butoanele pe care vrei să le ascunzi)
   links: {
@@ -55,36 +82,25 @@ window.RADIO_CONFIG = {
     whatsappRequest: "",
   },
 
-  // Program 24/7 pe un singur canal (Smooth → Groove → Deep Dance)
+  // Program 24/7 afișat sub player
   schedule: [
-    { time: "00:00 – 08:00", title: "After Hours Lounge", host: "Downtempo & Chillout" },
-    { time: "08:00 – 12:00", title: "Morning Smooth", host: "Smooth Jazz & Nu-Jazz" },
-    { time: "12:00 – 18:00", title: "Daytime Groove", host: "Soulful Lounge & Chill House" },
-    { time: "18:00 – 00:00", title: "Evening Dance Flow", host: "Deep House & Electronic" },
+    { time: "00:00 – 08:00", title: "Midnight Smooth & Havana", host: "Smooth Lounge • Bossa • Downtempo" },
+    { time: "08:00 – 12:00", title: "Morning Smooth", host: "Smooth Jazz & Chill Café" },
+    { time: "12:00 – 17:00", title: "Cuba & Lounge Blend", host: "Salsa • Latin Jazz • Smooth" },
+    { time: "17:00 – 00:00", title: "UK Dance & Tropical Flow", host: "House Groove • Dance • Cuba" },
   ],
 
-  // Credite artiști și surse cu licență deschisă (CC0 / CC BY).
-  // Adaugă aici sursele/artiștii pe care îi încarci în AutoDJ ca să respecți atribuirea CC BY.
+  // Atribuire legală CC BY 4.0 (pentru difuzare comercială legală în salon)
   credits: [
     {
-      label: "AudionautiX (Jason Shaw)",
+      label: "Kevin MacLeod (incompetech.com)",
       license: "CC BY 4.0",
-      url: "https://audionautix.com",
+      url: "https://incompetech.com/music/royalty-free/",
     },
     {
-      label: "Free Music Archive",
-      license: "CC0 / CC BY",
-      url: "https://freemusicarchive.org",
-    },
-    {
-      label: "ccMixter",
-      license: "CC BY",
-      url: "https://ccmixter.org",
-    },
-    {
-      label: "Chosic",
-      license: "CC0 / CC BY",
-      url: "https://www.chosic.com/free-music/all/",
+      label: "Creative Commons Attribution 4.0",
+      license: "CC BY 4.0",
+      url: "https://creativecommons.org/licenses/by/4.0/",
     },
   ],
 };

@@ -359,7 +359,188 @@ body.is-playing .artwork-ring {
   background: rgba(0, 0, 0, 0.24);
   display: flex;
   flex-direction: column;
+  gap: 3px;
+}
+
+.np-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.np-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.style-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 213, 142, 0.35);
+  background: rgba(246, 213, 142, 0.12);
+  color: var(--accent-warm);
+}
+
+.style-badge[data-style="dance"] {
+  border-color: rgba(158, 124, 255, 0.45);
+  background: rgba(158, 124, 255, 0.16);
+  color: #d6c8ff;
+}
+
+.style-badge[data-style="cuba"] {
+  border-color: rgba(255, 130, 92, 0.45);
+  background: rgba(255, 130, 92, 0.16);
+  color: #ffb69e;
+}
+
+.style-badge[hidden],
+.sync-pill[hidden],
+.np-progress[hidden],
+.channel-bar[hidden],
+#skipBtn[hidden] {
+  display: none;
+}
+
+.sync-pill {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 217, 134, 0.38);
+  background: rgba(56, 217, 134, 0.1);
+  color: var(--live);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.sync-pill:hover {
+  background: rgba(56, 217, 134, 0.2);
+}
+
+.np-progress {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.np-progress-track {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.np-progress-fill {
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-violet), var(--accent), var(--accent-warm));
+  transition: width 0.4s linear;
+}
+
+.np-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-dim);
+}
+
+#npNext {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+/* Channel / vibe switcher */
+.channel-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.channel-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 2px;
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s, transform 0.14s ease;
+}
+
+.channel-btn:hover {
+  color: var(--text);
+  border-color: rgba(246, 213, 142, 0.28);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.channel-btn:active {
+  transform: scale(0.98);
+}
+
+.channel-btn:focus-visible {
+  outline: 2px solid var(--accent-warm);
+  outline-offset: 2px;
+}
+
+.channel-btn.active {
+  color: var(--text);
+  border-color: var(--border-strong);
+  background: linear-gradient(155deg, rgba(224, 159, 78, 0.18), rgba(158, 124, 255, 0.14));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.channel-btn[data-channel="dance"].active {
+  border-color: rgba(158, 124, 255, 0.52);
+  background: linear-gradient(155deg, rgba(158, 124, 255, 0.24), rgba(96, 175, 255, 0.12));
+}
+
+.channel-btn[data-channel="cuba"].active {
+  border-color: rgba(255, 130, 92, 0.52);
+  background: linear-gradient(155deg, rgba(255, 130, 92, 0.24), rgba(224, 159, 78, 0.14));
+}
+
+.channel-label {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.channel-desc {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.channel-btn.active .channel-desc {
+  color: var(--text-muted);
 }
 
 .np-kicker {
@@ -549,7 +730,8 @@ body.is-playing .artwork-ring {
   background: rgba(255, 255, 255, 0.07);
 }
 
-#copyStreamBtn {
+#copyStreamBtn,
+#skipBtn {
   flex: 0 0 44px;
   height: 44px;
   border-color: var(--border);
@@ -911,6 +1093,14 @@ a.credit-chip:hover {
 
   .shortcuts-hint,
   .footer-sep {
+    display: none;
+  }
+
+  .channel-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #npNext {
     display: none;
   }
 }

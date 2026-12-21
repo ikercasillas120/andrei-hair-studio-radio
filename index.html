@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Andrei Hair Studio — Radio Online 24/7</title>
-  <meta name="description" content="Andrei Hair Studio — radio online 24/7, Smooth Lounge & Deep Dance cu muzică licențiată CC0 / CC BY." />
+  <meta name="description" content="Andrei Hair Studio — radio online 24/7, mix Smooth Lounge, UK Dance & Cuba Vibes cu muzică licențiată CC BY 4.0." />
   <meta name="theme-color" content="#0f0f1e" />
   <link rel="icon" href="assets/cover.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -64,27 +64,46 @@
           </div>
 
           <h1 class="station-name" id="stationName">Andrei Hair Studio</h1>
-          <p class="station-tagline" id="stationTagline">Muzică non-stop, live &amp; AutoDJ</p>
+          <p class="station-tagline" id="stationTagline">Smooth Lounge • UK Dance • Cuba Vibes</p>
 
           <div class="now-playing" id="nowPlayingBox">
-            <span class="np-kicker">Acum se difuzează</span>
+            <div class="np-top">
+              <span class="np-kicker">Acum se difuzează</span>
+              <div class="np-badges">
+                <span class="style-badge" id="styleBadge" hidden>Smooth</span>
+                <button class="sync-pill" id="syncLiveBtn" type="button" hidden title="Revino la sincronizarea live 24/7">Revino LIVE</button>
+              </div>
+            </div>
             <div class="np-title" id="trackTitle">Apasă Play pentru a asculta</div>
-            <div class="np-artist" id="trackArtist">Stream online 24/7</div>
+            <div class="np-artist" id="trackArtist">Mix 24/7 • Smooth • UK Dance • Cuba</div>
+            <div class="np-progress" id="npProgressWrap" hidden>
+              <div class="np-progress-track">
+                <div class="np-progress-fill" id="npProgressFill"></div>
+              </div>
+              <div class="np-progress-meta">
+                <span id="npTimeCurrent">0:00</span>
+                <span id="npNext"></span>
+                <span id="npTimeTotal">0:00</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Channel / vibe switcher -->
+      <div class="channel-bar" id="channelTabs" role="tablist" aria-label="Canale muzicale" hidden></div>
 
       <!-- Visualizer -->
       <div class="visualizer-wrap" aria-hidden="true">
         <canvas id="visualizer"></canvas>
       </div>
 
-      <!-- Setup notice shown only when streamUrl is empty -->
+      <!-- Setup notice shown only when neither streamUrl nor playlist is configured -->
       <div class="setup-banner" id="setupBanner" hidden>
         <div class="setup-banner-icon">i</div>
         <div class="setup-banner-text">
-          <strong>Stream neconfigurat încă.</strong>
-          Deschide <code>config.js</code> și pune link-ul tău Zeno.fm / Caster.fm la <code>streamUrl</code>.
+          <strong>Sursă audio neconfigurată încă.</strong>
+          Deschide <code>config.js</code> și adaugă un <code>playlist</code> sau un link la <code>streamUrl</code>.
           Vezi <code>README.md</code> pentru ghidul pas cu pas.
         </div>
       </div>
@@ -127,7 +146,14 @@
           <span class="volume-pct" id="volumePct">80%</span>
         </div>
 
-        <button class="icon-btn" id="copyStreamBtn" type="button" title="Copiază link stream" aria-label="Copiază link stream">
+        <button class="icon-btn" id="skipBtn" type="button" title="Următoarea piesă (N)" aria-label="Următoarea piesă" hidden>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+            <path d="M5 5.6v12.8a1 1 0 0 0 1.54.84l9.1-6.4a1 1 0 0 0 0-1.68l-9.1-6.4A1 1 0 0 0 5 5.6z"/>
+            <rect x="17" y="5" width="2.4" height="14" rx="1"/>
+          </svg>
+        </button>
+
+        <button class="icon-btn" id="copyStreamBtn" type="button" title="Copiază link" aria-label="Copiază link">
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
@@ -155,7 +181,7 @@
       <section class="panel" id="schedulePanel">
         <div class="panel-head">
           <h2>Program 24/7</h2>
-          <span class="panel-meta">Smooth → Dance</span>
+          <span class="panel-meta">Smooth × Dance × Cuba</span>
         </div>
         <ul class="schedule-list" id="scheduleList"></ul>
       </section>
@@ -165,10 +191,10 @@
     <section class="panel credits-panel" id="creditsPanel" hidden>
       <div class="panel-head">
         <h2>Licențe &amp; Credite muzică</h2>
-        <span class="panel-meta">100% Legal • CC0 / CC BY</span>
+        <span class="panel-meta">100% Legal • CC BY 4.0</span>
       </div>
       <p class="credits-note">
-        Acest post difuzează exclusiv muzică liberă de drepturi (CC0 / Public Domain) sau cu atribuire (CC BY) și piese independente cu acordul artiștilor.
+        Acest post difuzează exclusiv muzică licențiată deschis (Creative Commons Attribution 4.0 — utilizare comercială permisă cu atribuire), combinând stilurile Smooth Lounge, UK Dance și Cuba &amp; Latin fără a retransmite posturi comerciale protejate de drepturi de autor.
       </p>
       <ul class="credits-list" id="creditsList"></ul>
     </section>
@@ -176,7 +202,7 @@
     <footer class="footer">
       <span id="footerName">Andrei Hair Studio</span>
       <span class="footer-sep">•</span>
-      <span class="shortcuts-hint"><kbd>Space</kbd> Play/Pause &nbsp; <kbd>M</kbd> Mute</span>
+      <span class="shortcuts-hint"><kbd>Space</kbd> Play/Pause &nbsp; <kbd>N</kbd> Skip &nbsp; <kbd>M</kbd> Mute</span>
     </footer>
   </main>
 
