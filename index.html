@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Andrei Hair Studio — Radio Online 24/7</title>
-  <meta name="description" content="Andrei Hair Studio — radio online 24/7, super simplu: apeși Play și asculți." />
+  <title>Palm Island Radio — Online 24/7</title>
+  <meta name="description" content="Palm Island Radio — radio online 24/7, relaxant: apeși Play și asculți." />
   <meta name="theme-color" content="#060b0e" />
   <link rel="icon" href="assets/cover.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Pacifico&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
   <link rel="stylesheet" href="styles.css" />
@@ -33,7 +33,7 @@
     <header class="rg-topbar">
       <div class="rg-brand">
         <span class="rg-live-dot" id="brandDot"></span>
-        <span class="rg-brand-text" id="frequencyLabel">ANDREI HAIR STUDIO • LIVE</span>
+        <span class="rg-brand-text" id="frequencyLabel">PALM ISLAND RADIO • LIVE</span>
       </div>
       <div class="rg-top-right">
         <span class="rg-clock" id="localClock" title="Ora locală">--:--</span>
@@ -65,7 +65,59 @@
         </span>
       </div>
 
-      <h1 class="rg-station-title" id="stationName">Andrei Hair Studio</h1>
+      <h1 class="rg-station-title neon-sign" id="stationName" aria-label="Palm Island Radio">
+        <svg class="neon-svg" viewBox="-26 -24 896 112" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="neonGlow" x="-15%" y="-60%" width="130%" height="220%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="blur1"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="8.5" result="blur2"/>
+              <feMerge>
+                <feMergeNode in="blur2"/>
+                <feMergeNode in="blur1"/>
+                <feMergeNode in="SourceGraphic"/>
+              </feMerge>
+            </filter>
+          </defs>
+          <g class="neon-strokes" filter="url(#neonGlow)" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+            <!-- PALM -->
+            <path transform="translate(0, 0)" d="M5 5 L5 59 M18 5 L23 5 C35 5 39 14 39 20 C39 27 35 35 23 35 L18 35"/>
+            <path transform="translate(56, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(116, 0)" d="M5 5 L5 59 M18 59 L29 59"/>
+            <path transform="translate(166, 0)" d="M5 59 L5 7 M16 14 L26 42 L36 14 M47 7 L47 59"/>
+            <!-- ISLAND -->
+            <path transform="translate(262, 0)" d="M5 5 L5 59"/>
+            <path transform="translate(288, 0)" d="M34 14 C31 5 17 3 9 11 C4 16 6 24 14 28 M25 36 C35 40 37 50 30 56 C22 62 10 59 6 50"/>
+            <path transform="translate(344, 0)" d="M5 5 L5 59 M18 59 L29 59"/>
+            <path transform="translate(394, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(454, 0)" d="M5 59 L5 5 M17 12 L33 48 M37 59 L37 5"/>
+            <path transform="translate(512, 0)" d="M5 5 L5 59 M18 5 C33 5 39 16 39 32 C39 48 33 59 18 59"/>
+            <!-- RADIO -->
+            <path transform="translate(598, 0)" d="M5 5 L5 59 M18 5 L23 5 C34 5 38 12 38 20 C38 28 33 34 22 34 L18 34 M25 36 L38 59"/>
+            <path transform="translate(656, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(716, 0)" d="M5 5 L5 59 M18 5 C33 5 39 16 39 32 C39 48 33 59 18 59"/>
+            <path transform="translate(774, 0)" d="M5 5 L5 59"/>
+            <path transform="translate(800, 0)" d="M17 6 C6 11 4 21 4 32 C4 43 6 53 17 58 M27 6 C38 11 40 21 40 32 C40 43 38 53 27 58"/>
+          </g>
+          <!-- Crisp bright LED tube core -->
+          <g class="neon-core" fill="none" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+            <path transform="translate(0, 0)" d="M5 5 L5 59 M18 5 L23 5 C35 5 39 14 39 20 C39 27 35 35 23 35 L18 35"/>
+            <path transform="translate(56, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(116, 0)" d="M5 5 L5 59 M18 59 L29 59"/>
+            <path transform="translate(166, 0)" d="M5 59 L5 7 M16 14 L26 42 L36 14 M47 7 L47 59"/>
+            <path transform="translate(262, 0)" d="M5 5 L5 59"/>
+            <path transform="translate(288, 0)" d="M34 14 C31 5 17 3 9 11 C4 16 6 24 14 28 M25 36 C35 40 37 50 30 56 C22 62 10 59 6 50"/>
+            <path transform="translate(344, 0)" d="M5 5 L5 59 M18 59 L29 59"/>
+            <path transform="translate(394, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(454, 0)" d="M5 59 L5 5 M17 12 L33 48 M37 59 L37 5"/>
+            <path transform="translate(512, 0)" d="M5 5 L5 59 M18 5 C33 5 39 16 39 32 C39 48 33 59 18 59"/>
+            <path transform="translate(598, 0)" d="M5 5 L5 59 M18 5 L23 5 C34 5 38 12 38 20 C38 28 33 34 22 34 L18 34 M25 36 L38 59"/>
+            <path transform="translate(656, 0)" d="M5 59 L19 7 M26 7 L39 59"/>
+            <path transform="translate(716, 0)" d="M5 5 L5 59 M18 5 C33 5 39 16 39 32 C39 48 33 59 18 59"/>
+            <path transform="translate(774, 0)" d="M5 5 L5 59"/>
+            <path transform="translate(800, 0)" d="M17 6 C6 11 4 21 4 32 C4 43 6 53 17 58 M27 6 C38 11 40 21 40 32 C40 43 38 53 27 58"/>
+          </g>
+        </svg>
+      </h1>
       <p class="rg-station-sub" id="stationLocation">România • 24/7</p>
 
       <button class="rg-hero-play" id="playBtn" type="button" aria-label="Pornește redarea">
@@ -91,13 +143,8 @@
     <section class="rg-dock" aria-label="Player">
       <div class="rg-dock-top">
         <div class="rg-track-meta">
-          <div class="rg-track-kicker">
-            <span id="genreTag">144 piese • ~9h nonstop</span>
-            <span class="vocal-badge" id="vocalBadge" hidden>VOCAL</span>
-            <button class="sync-pill" id="syncLiveBtn" type="button" hidden title="Revino la sincronizarea live 24/7">Revino LIVE</button>
-          </div>
           <div class="rg-track-title" id="trackTitle">Apasă Play pentru a asculta</div>
-          <div class="rg-track-artist" id="trackArtist">Andrei Hair Studio • 24/7</div>
+          <div class="rg-track-artist" id="trackArtist">Palm Island Radio • 24/7</div>
         </div>
 
         <div class="rg-dock-controls">
@@ -117,13 +164,6 @@
             <input id="volumeSlider" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volum" />
             <span class="volume-pct" id="volumePct">85%</span>
           </div>
-
-          <button class="icon-btn" id="skipBtn" type="button" title="Următoarea piesă (N)" aria-label="Următoarea piesă" hidden>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-              <path d="M5 5.6v12.8a1 1 0 0 0 1.54.84l9.1-6.4a1 1 0 0 0 0-1.68l-9.1-6.4A1 1 0 0 0 5 5.6z"/>
-              <rect x="17" y="5" width="2.4" height="14" rx="1"/>
-            </svg>
-          </button>
 
           <button class="icon-btn" id="copyStreamBtn" type="button" title="Copiază link" aria-label="Copiază link">
             <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

@@ -3,11 +3,18 @@
 
   const cfg = window.RADIO_CONFIG || {};
 
-  // Elements
-  const audio = document.getElementById("audio");
+  // Dual-deck audio engine for seamless 24/7 radio crossfade
+  const deckA = document.getElementById("audio");
+  const deckB = new Audio();
+  deckA.preload = "auto";
+  deckB.preload = "auto";
+
+  const CROSSFADE_SEC = Number(cfg.crossfadeSec) > 0 ? Number(cfg.crossfadeSec) : 4.5;
+  const PRELOAD_LEAD_SEC = 18;
+
+  // UI Elements
   const playBtn = document.getElementById("playBtn");
   const muteBtn = document.getElementById("muteBtn");
-  const skipBtn = document.getElementById("skipBtn");
   const volumeSlider = document.getElementById("volumeSlider");
   const volumePct = document.getElementById("volumePct");
   const statusPill = document.getElementById("statusPill");
@@ -15,8 +22,6 @@
   const heroHint = document.getElementById("heroHint");
   const trackTitleEl = document.getElementById("trackTitle");
   const trackArtistEl = document.getElementById("trackArtist");
-  const vocalBadgeEl = document.getElementById("vocalBadge");
-  const syncLiveBtn = document.getElementById("syncLiveBtn");
   const npProgressWrap = document.getElementById("npProgressWrap");
   const npProgressFill = document.getElementById("npProgressFill");
   const npTimeCurrent = document.getElementById("npTimeCurrent");
@@ -35,7 +40,7 @@
   const localClockEl = document.getElementById("localClock");
   const toastEl = document.getElementById("toast");
 
-  // Source detection (single unified 24/7 stream or playlist — no channel switcher)
+  // Source detection (single unified 24/7 radio channel — no skip/next controls)
   const streamUrls = [cfg.streamUrl, cfg.fallbackStreamUrl]
     .map((u) => (typeof u === "string" ? u.trim() : ""))
     .filter(Boolean);
@@ -55,8 +60,20 @@
   let reconnectAttempt = 0;
   let toastTimer = null;
   let currentTrackIndex = 0;
-  let pendingSeekSec = null;
-  let isDetachedFromLive = false;
+  let sessionCounter = 0;
+
+  // Dual-deck mixer state
+  let activeDeck = deckA;
+  let standbyDeck = deckB;
+  let masterVolume = 0.85;
+  let isMuted = false;
+  let crossfadeTimer = null;
+  let isCrossfading = false;
+  let activeDeckGain = 1;
+  let standbyDeckGain = 0;
+  let preloadedIndex = -1;
+  let crossfadeStartedForIndex = -1;
+  const pendingSeekMap = new WeakMap();
 
   // Sleep timer state
   const SLEEP_OPTIONS = [0, 15, 30, 60];
@@ -70,11 +87,13 @@
   let metadataPollTimer = null;
 
   // Hydrate station metadata
-  const stationName = cfg.name || "Andrei Hair Studio";
+  const stationName = cfg.name || "Palm Island Radio";
   document.title = stationName;
-  document.getElementById("stationName").textContent = stationName;
+  const stationNameEl = document.getElementById("stationName");
+  if (stationNameEl && !stationNameEl.classList.contains("neon-sign")) {
+    stationNameEl.textContent = stationName;
+  }
   document.getElementById("stationLocation").textContent = cfg.location || "România • 24/7";
-  document.getElementById("genreTag").textContent = cfg.genre || "24/7";
   document.getElementById("frequencyLabel").textContent = cfg.frequencyLabel || "LIVE • WEB";
 
   if (streamUrls.length === 0 && !isPlaylistMode) {
@@ -106,6 +125,14 @@
       : 0.85;
   setVolume(initialVolume, false);
 
+  function applyDeckVolumes() {
+    const effectiveMaster = isMuted ? 0 : masterVolume;
+    activeDeck.volume = Math.min(1, Math.max(0, effectiveMaster * activeDeckGain));
+    standbyDeck.volume = Math.min(1, Math.max(0, effectiveMaster * standbyDeckGain));
+    deckA.muted = isMuted;
+    deckB.muted = isMuted;
+  }
+
   function formatDuration(sec) {
     const safe = Math.max(0, Math.floor(Number.isFinite(sec) ? sec : 0));
     const m = Math.floor(safe / 60);
@@ -136,7 +163,7 @@
     if (heroHint) {
       heroHint.textContent =
         nextState === "playing"
-          ? "Redare live activă"
+          ? "Radio live continuu • mix automat"
           : nextState === "loading"
             ? "Se încarcă stream-ul…"
             : "Apasă Play pentru a asculta";
@@ -148,13 +175,13 @@
   }
 
   function setVolume(value, save = true) {
-    const v = Math.min(1, Math.max(0, value));
-    audio.volume = v;
-    volumeSlider.value = String(v);
-    volumeSlider.style.setProperty("--vol", `${Math.round(v * 100)}%`);
-    volumePct.textContent = `${Math.round(v * 100)}%`;
-    muteBtn.classList.toggle("muted", audio.muted || v === 0);
-    if (save) localStorage.setItem("radio_volume", String(v));
+    masterVolume = Math.min(1, Math.max(0, value));
+    applyDeckVolumes();
+    volumeSlider.value = String(masterVolume);
+    volumeSlider.style.setProperty("--vol", `${Math.round(masterVolume * 100)}%`);
+    volumePct.textContent = `${Math.round(masterVolume * 100)}%`;
+    muteBtn.classList.toggle("muted", isMuted || masterVolume === 0);
+    if (save) localStorage.setItem("radio_volume", String(masterVolume));
   }
 
   function getTrackUrl(track) {
@@ -163,38 +190,42 @@
     return `${playlistBaseUrl}${encodeURIComponent(track.file)}`;
   }
 
+  function getEffectiveStepSec(track) {
+    const dur = Number(track.duration || 0);
+    if (dur <= CROSSFADE_SEC + 8) return Math.max(10, dur);
+    return dur - CROSSFADE_SEC;
+  }
+
   function getLiveSyncPosition(tracks) {
-    const totalSec = tracks.reduce((sum, t) => sum + Number(t.duration || 0), 0);
+    const totalSec = tracks.reduce((sum, t) => sum + getEffectiveStepSec(t), 0);
     if (totalSec <= 0) return { index: 0, offset: 0 };
     const nowSec = Math.floor(Date.now() / 1000) % totalSec;
     let cursor = 0;
     for (let i = 0; i < tracks.length; i++) {
-      const dur = Number(tracks[i].duration || 0);
-      if (nowSec < cursor + dur) {
+      const step = getEffectiveStepSec(tracks[i]);
+      if (nowSec < cursor + step) {
         return { index: i, offset: Math.max(0, nowSec - cursor) };
       }
-      cursor += dur;
+      cursor += step;
     }
     return { index: 0, offset: 0 };
   }
 
   function updatePlaylistUI(index, offsetSec) {
     if (!isPlaylistMode || playlist.length === 0) return;
-    const track = playlist[index % playlist.length];
-    const nextTrack = playlist[(index + 1) % playlist.length];
+    const safeIndex = ((index % playlist.length) + playlist.length) % playlist.length;
+    const track = playlist[safeIndex];
+    const nextTrack = playlist[(safeIndex + 1) % playlist.length];
 
     trackTitleEl.textContent = track.title;
     trackArtistEl.textContent = track.artist || stationName;
-    if (vocalBadgeEl) vocalBadgeEl.hidden = !track.vocal;
 
     npProgressWrap.hidden = false;
-    skipBtn.hidden = false;
     npNextEl.textContent = nextTrack ? `Urmează: ${nextTrack.title}` : "";
     npTimeCurrent.textContent = formatDuration(offsetSec);
     npTimeTotal.textContent = formatDuration(track.duration);
     const pct = track.duration > 0 ? Math.min(100, (offsetSec / track.duration) * 100) : 0;
     npProgressFill.style.width = `${pct.toFixed(1)}%`;
-    syncLiveBtn.hidden = !isDetachedFromLive;
   }
 
   function updateMediaSession(title, artist) {
@@ -212,59 +243,146 @@
     }
   }
 
-  function loadAndPlayTrack(index, seekSec = 0) {
+  function clearCrossfade() {
+    if (crossfadeTimer) {
+      clearInterval(crossfadeTimer);
+      crossfadeTimer = null;
+    }
+    isCrossfading = false;
+  }
+
+  function resetDeck(deck) {
+    pendingSeekMap.delete(deck);
+    deck.pause();
+    deck.removeAttribute("src");
+    deck.load();
+  }
+
+  function preloadNextTrack(nextIdx) {
+    if (!isPlaylistMode || playlist.length === 0 || isCrossfading) return;
+    const safeIdx = ((nextIdx % playlist.length) + playlist.length) % playlist.length;
+    if (preloadedIndex === safeIdx) return;
+    const url = getTrackUrl(playlist[safeIdx]);
+    if (!url) return;
+    preloadedIndex = safeIdx;
+    standbyDeck.src = url;
+    standbyDeck.load();
+  }
+
+  function startTrackOnActiveDeck(index, seekSec = 0) {
     if (!isPlaylistMode || playlist.length === 0) return;
+    clearCrossfade();
+    resetDeck(standbyDeck);
+    preloadedIndex = -1;
+    crossfadeStartedForIndex = -1;
+
     currentTrackIndex = ((index % playlist.length) + playlist.length) % playlist.length;
     const track = playlist[currentTrackIndex];
     const url = getTrackUrl(track);
     if (!url) return;
 
+    const mySession = ++sessionCounter;
     desiredPlaying = true;
     clearTimeout(reconnectTimer);
-    pendingSeekSec = seekSec > 1 ? seekSec : 0;
+    pendingSeekMap.set(activeDeck, seekSec > 1 ? seekSec : 0);
+    activeDeckGain = 1;
+    standbyDeckGain = 0;
+    applyDeckVolumes();
 
     setState("loading", "Se încarcă…");
-    updatePlaylistUI(currentTrackIndex, pendingSeekSec);
+    updatePlaylistUI(currentTrackIndex, seekSec > 1 ? seekSec : 0);
     document.title = `${track.artist || stationName} — ${track.title} | ${stationName}`;
     updateMediaSession(track.title, track.artist || stationName);
 
-    audio.src = url;
-    audio.load();
+    activeDeck.src = url;
+    activeDeck.load();
 
-    const playPromise = audio.play();
+    const playPromise = activeDeck.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch((err) => {
-        if (!desiredPlaying) return;
+        if (!desiredPlaying || mySession !== sessionCounter) return;
         console.warn("Track playback failed:", err);
         scheduleReconnect("Piesă indisponibilă");
       });
     }
   }
 
-  function skipToNextTrack() {
-    if (!isPlaylistMode || playlist.length === 0) return;
-    isDetachedFromLive = true;
+  function beginCrossfadeToNext() {
+    if (!isPlaylistMode || playlist.length === 0 || !desiredPlaying || isCrossfading) return;
     const nextIdx = (currentTrackIndex + 1) % playlist.length;
-    if (desiredPlaying) {
-      loadAndPlayTrack(nextIdx, 0);
-      showToast(`Urmează: ${playlist[nextIdx].title}`);
-    } else {
-      currentTrackIndex = nextIdx;
-      updatePlaylistUI(nextIdx, 0);
-    }
-  }
+    const nextTrack = playlist[nextIdx];
+    const nextUrl = getTrackUrl(nextTrack);
+    if (!nextUrl) return;
 
-  function resyncLive() {
-    if (!isPlaylistMode) return;
-    isDetachedFromLive = false;
-    const sync = getLiveSyncPosition(playlist);
-    currentTrackIndex = sync.index;
-    if (desiredPlaying) {
-      loadAndPlayTrack(sync.index, sync.offset);
-      showToast("Sincronizat live 24/7");
-    } else {
-      updatePlaylistUI(sync.index, sync.offset);
+    crossfadeStartedForIndex = currentTrackIndex;
+    isCrossfading = true;
+
+    const outgoing = activeDeck;
+    const incoming = standbyDeck;
+    const mySession = ++sessionCounter;
+
+    if (preloadedIndex !== nextIdx) {
+      incoming.src = nextUrl;
+      incoming.load();
     }
+    preloadedIndex = -1;
+    pendingSeekMap.delete(incoming);
+
+    try {
+      incoming.currentTime = 0;
+    } catch {
+      // Ignore if metadata not loaded yet
+    }
+
+    // Incoming becomes the primary deck for UI/progress immediately when fade starts
+    activeDeck = incoming;
+    standbyDeck = outgoing;
+    currentTrackIndex = nextIdx;
+
+    activeDeckGain = 0;
+    standbyDeckGain = 1;
+    applyDeckVolumes();
+
+    updatePlaylistUI(currentTrackIndex, 0);
+    document.title = `${nextTrack.artist || stationName} — ${nextTrack.title} | ${stationName}`;
+    updateMediaSession(nextTrack.title, nextTrack.artist || stationName);
+
+    const playPromise = incoming.play();
+    if (playPromise && typeof playPromise.catch === "function") {
+      playPromise.catch((err) => {
+        if (!desiredPlaying || mySession !== sessionCounter) return;
+        console.warn("Crossfade track failed:", err);
+        clearCrossfade();
+        activeDeckGain = 1;
+        standbyDeckGain = 0;
+        applyDeckVolumes();
+        resetDeck(outgoing);
+        scheduleReconnect("Piesă indisponibilă");
+      });
+    }
+
+    const fadeMs = CROSSFADE_SEC * 1000;
+    const startedAt = Date.now();
+    crossfadeTimer = setInterval(() => {
+      if (!desiredPlaying || mySession !== sessionCounter) {
+        clearCrossfade();
+        return;
+      }
+      const progress = Math.min(1, (Date.now() - startedAt) / fadeMs);
+      // Equal-power DJ crossfade curve
+      activeDeckGain = Math.sin(progress * Math.PI * 0.5);
+      standbyDeckGain = Math.cos(progress * Math.PI * 0.5);
+      applyDeckVolumes();
+
+      if (progress >= 1) {
+        clearCrossfade();
+        activeDeckGain = 1;
+        standbyDeckGain = 0;
+        applyDeckVolumes();
+        resetDeck(outgoing);
+        crossfadeStartedForIndex = -1;
+      }
+    }, 60);
   }
 
   if (isPlaylistMode) {
@@ -276,12 +394,8 @@
 
   function startPlayback() {
     if (isPlaylistMode) {
-      if (isDetachedFromLive) {
-        loadAndPlayTrack(currentTrackIndex, 0);
-      } else {
-        const sync = getLiveSyncPosition(playlist);
-        loadAndPlayTrack(sync.index, sync.offset);
-      }
+      const sync = getLiveSyncPosition(playlist);
+      startTrackOnActiveDeck(sync.index, sync.offset);
       return;
     }
 
@@ -291,18 +405,22 @@
       return;
     }
 
+    const mySession = ++sessionCounter;
     desiredPlaying = true;
     clearTimeout(reconnectTimer);
+    activeDeckGain = 1;
+    standbyDeckGain = 0;
+    applyDeckVolumes();
     setState("loading", "Se conectează…");
     const baseUrl = streamUrls[activeUrlIndex];
     const sep = baseUrl.includes("?") ? "&" : "?";
-    audio.src = `${baseUrl}${sep}_t=${Date.now()}`;
-    audio.load();
+    activeDeck.src = `${baseUrl}${sep}_t=${Date.now()}`;
+    activeDeck.load();
 
-    const playPromise = audio.play();
+    const playPromise = activeDeck.play();
     if (playPromise && typeof playPromise.catch === "function") {
       playPromise.catch((err) => {
-        if (!desiredPlaying) return;
+        if (!desiredPlaying || mySession !== sessionCounter) return;
         console.warn("Playback failed:", err);
         scheduleReconnect("Nu pot porni stream-ul");
       });
@@ -310,13 +428,20 @@
   }
 
   function stopPlayback() {
+    sessionCounter += 1;
     desiredPlaying = false;
-    pendingSeekSec = null;
+    clearCrossfade();
     clearTimeout(reconnectTimer);
     reconnectAttempt = 0;
-    audio.pause();
-    audio.removeAttribute("src");
-    audio.load();
+    preloadedIndex = -1;
+    crossfadeStartedForIndex = -1;
+    resetDeck(deckA);
+    resetDeck(deckB);
+    activeDeck = deckA;
+    standbyDeck = deckB;
+    activeDeckGain = 1;
+    standbyDeckGain = 0;
+    applyDeckVolumes();
     setState("idle", "Oprit");
     if ("mediaSession" in navigator) {
       navigator.mediaSession.playbackState = "paused";
@@ -328,14 +453,14 @@
 
     if (isPlaylistMode) {
       reconnectAttempt += 1;
-      const delayMs = Math.min(8000, 1500 * reconnectAttempt);
-      setState("loading", "Trec la următoarea piesă…");
+      const delayMs = Math.min(8000, 1200 * reconnectAttempt);
+      setState("loading", "Continui transmisia…");
       if (reason && reconnectAttempt === 1) {
-        showToast(`${reason} — sar la următoarea`);
+        showToast(`${reason} — se trece automat`);
       }
       clearTimeout(reconnectTimer);
       reconnectTimer = setTimeout(() => {
-        if (desiredPlaying) loadAndPlayTrack(currentTrackIndex + 1, 0);
+        if (desiredPlaying) startTrackOnActiveDeck(currentTrackIndex + 1, 0);
       }, delayMs);
       return;
     }
@@ -354,59 +479,90 @@
     }, delayMs);
   }
 
-  // Audio events
-  audio.addEventListener("loadedmetadata", () => {
-    if (isPlaylistMode && pendingSeekSec !== null && pendingSeekSec > 0) {
-      const target = Math.min(pendingSeekSec, Math.max(0, (audio.duration || pendingSeekSec) - 2));
-      try {
-        audio.currentTime = target;
-      } catch {
-        // Ignore seek errors
+  // Bind audio events to both decks (handlers ignore inactive/standby deck where appropriate)
+  function attachDeckEvents(deck) {
+    deck.addEventListener("loadedmetadata", () => {
+      const pendingSeek = pendingSeekMap.get(deck);
+      if (isPlaylistMode && pendingSeek && pendingSeek > 0) {
+        const target = Math.min(pendingSeek, Math.max(0, (deck.duration || pendingSeek) - 2));
+        try {
+          deck.currentTime = target;
+        } catch {
+          // Ignore seek errors
+        }
+        pendingSeekMap.delete(deck);
       }
-      pendingSeekSec = null;
-    }
-  });
+    });
 
-  audio.addEventListener("playing", () => {
-    reconnectAttempt = 0;
-    setState("playing", "ON AIR");
-    if ("mediaSession" in navigator) {
-      navigator.mediaSession.playbackState = "playing";
-    }
-  });
+    deck.addEventListener("playing", () => {
+      if (deck !== activeDeck) return;
+      reconnectAttempt = 0;
+      setState("playing", "ON AIR");
+      if ("mediaSession" in navigator) {
+        navigator.mediaSession.playbackState = "playing";
+      }
+    });
 
-  audio.addEventListener("waiting", () => {
-    if (desiredPlaying) setState("loading", "Buffering…");
-  });
+    deck.addEventListener("waiting", () => {
+      if (deck !== activeDeck || !desiredPlaying) return;
+      setState("loading", "Buffering…");
+    });
 
-  audio.addEventListener("stalled", () => {
-    if (desiredPlaying && state === "playing") setState("loading", "Se reîncarcă…");
-  });
+    deck.addEventListener("stalled", () => {
+      if (deck !== activeDeck || !desiredPlaying || state !== "playing") return;
+      setState("loading", "Se reîncarcă…");
+    });
 
-  audio.addEventListener("timeupdate", () => {
-    if (!isPlaylistMode || playlist.length === 0 || !desiredPlaying) return;
-    const track = playlist[currentTrackIndex];
-    const total = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : track.duration;
-    const cur = audio.currentTime || 0;
-    npTimeCurrent.textContent = formatDuration(cur);
-    npTimeTotal.textContent = formatDuration(total);
-    const pct = total > 0 ? Math.min(100, (cur / total) * 100) : 0;
-    npProgressFill.style.width = `${pct.toFixed(1)}%`;
-  });
+    deck.addEventListener("timeupdate", () => {
+      if (deck !== activeDeck || !isPlaylistMode || playlist.length === 0 || !desiredPlaying) return;
+      const track = playlist[currentTrackIndex];
+      const total = Number.isFinite(deck.duration) && deck.duration > 0 ? deck.duration : track.duration;
+      const cur = deck.currentTime || 0;
+      npTimeCurrent.textContent = formatDuration(cur);
+      npTimeTotal.textContent = formatDuration(total);
+      const pct = total > 0 ? Math.min(100, (cur / total) * 100) : 0;
+      npProgressFill.style.width = `${pct.toFixed(1)}%`;
 
-  audio.addEventListener("ended", () => {
-    if (!desiredPlaying) return;
-    if (isPlaylistMode) {
-      loadAndPlayTrack(currentTrackIndex + 1, 0);
-    } else {
-      scheduleReconnect("Stream întrerupt");
-    }
-  });
+      const remaining = total - cur;
+      if (Number.isFinite(remaining) && remaining > 0) {
+        if (remaining <= PRELOAD_LEAD_SEC && !isCrossfading) {
+          preloadNextTrack(currentTrackIndex + 1);
+        }
+        if (
+          remaining <= CROSSFADE_SEC &&
+          !isCrossfading &&
+          crossfadeStartedForIndex !== currentTrackIndex &&
+          cur > 2
+        ) {
+          beginCrossfadeToNext();
+        }
+      }
+    });
 
-  audio.addEventListener("error", () => {
-    if (!desiredPlaying) return;
-    scheduleReconnect("Conexiune pierdută");
-  });
+    deck.addEventListener("ended", () => {
+      if (deck !== activeDeck || !desiredPlaying) return;
+      if (isPlaylistMode) {
+        if (!isCrossfading) {
+          beginCrossfadeToNext();
+        }
+      } else {
+        scheduleReconnect("Stream întrerupt");
+      }
+    });
+
+    deck.addEventListener("error", () => {
+      if (!desiredPlaying) return;
+      if (deck === standbyDeck) {
+        // Standby preload failed — clear so next transition tries fresh or skips cleanly
+        preloadedIndex = -1;
+        return;
+      }
+      scheduleReconnect("Conexiune pierdută");
+    });
+  }
+
+  attachDeckEvents(deckA);
+  attachDeckEvents(deckB);
 
   // Renderers
   function renderSocialLinks() {
@@ -473,9 +629,6 @@
     else startPlayback();
   });
 
-  skipBtn.addEventListener("click", () => skipToNextTrack());
-  syncLiveBtn.addEventListener("click", () => resyncLive());
-
   creditsToggleBtn.addEventListener("click", () => {
     creditsPanel.hidden = !creditsPanel.hidden;
   });
@@ -484,13 +637,13 @@
   });
 
   muteBtn.addEventListener("click", () => {
-    audio.muted = !audio.muted;
+    isMuted = !isMuted;
     setVolume(parseFloat(volumeSlider.value), false);
-    showToast(audio.muted ? "Sunet oprit" : "Sunet activat");
+    showToast(isMuted ? "Sunet oprit" : "Sunet activat");
   });
 
   volumeSlider.addEventListener("input", (e) => {
-    audio.muted = false;
+    isMuted = false;
     setVolume(parseFloat(e.target.value), true);
   });
 
@@ -567,7 +720,7 @@
     }
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (pure live radio: play/pause, mute, volume — no skip)
   document.addEventListener("keydown", (e) => {
     const tag = (e.target && e.target.tagName) || "";
     if (tag === "INPUT" || tag === "TEXTAREA") return;
@@ -576,16 +729,14 @@
       playBtn.click();
     } else if (e.key === "m" || e.key === "M") {
       muteBtn.click();
-    } else if ((e.key === "n" || e.key === "N") && isPlaylistMode) {
-      skipToNextTrack();
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      audio.muted = false;
-      setVolume(audio.volume + 0.05, true);
+      isMuted = false;
+      setVolume(masterVolume + 0.05, true);
     } else if (e.key === "ArrowDown") {
       e.preventDefault();
-      audio.muted = false;
-      setVolume(audio.volume - 0.05, true);
+      isMuted = false;
+      setVolume(masterVolume - 0.05, true);
     }
   });
 
@@ -593,12 +744,10 @@
     navigator.mediaSession.setActionHandler("play", () => startPlayback());
     navigator.mediaSession.setActionHandler("pause", () => stopPlayback());
     navigator.mediaSession.setActionHandler("stop", () => stopPlayback());
-    if (isPlaylistMode) {
-      navigator.mediaSession.setActionHandler("nexttrack", () => skipToNextTrack());
-    }
   }
 
   window.addEventListener("beforeunload", () => {
+    clearCrossfade();
     if (zenoEventSource) zenoEventSource.close();
     clearInterval(metadataPollTimer);
   });

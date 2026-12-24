@@ -11,7 +11,8 @@
   --live-glow: rgba(60, 230, 138, 0.42);
   --warn: #f6c768;
   --error: #ff5c6c;
-  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-display: "Pacifico", "Space Grotesk", system-ui, sans-serif;
+  --font-ui: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-body: "Instrument Sans", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
 }
@@ -41,100 +42,91 @@ body {
   flex-direction: column;
 }
 
-/* Radio Garden-inspired deep space & emerald signal globe */
+/* Relaxing tropical island twilight backdrop with palm trees */
 .rg-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  background-color: #050a0d;
+}
+
+.rg-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: -2%;
+  background: url("assets/island-bg.jpg") center 84% / cover no-repeat;
+  transform-origin: center 75%;
+  animation: rgIslandBreathe 34s ease-in-out infinite alternate;
+  filter: saturate(1.12) brightness(1.06);
+}
+
+.rg-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(circle at 50% 44%, rgba(22, 68, 52, 0.28) 0%, rgba(7, 16, 21, 0.85) 48%, #04080b 100%);
+    radial-gradient(circle at 50% 44%, rgba(5, 13, 18, 0.04) 0%, rgba(4, 10, 14, 0.24) 68%, rgba(3, 8, 11, 0.44) 100%),
+    linear-gradient(180deg, rgba(4, 10, 14, 0.36) 0%, rgba(4, 10, 14, 0.06) 42%, rgba(4, 10, 14, 0.06) 76%, rgba(4, 10, 14, 0.34) 100%);
+}
+
+@keyframes rgIslandBreathe {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.045);
+  }
 }
 
 .rg-stars {
   position: absolute;
   inset: 0;
+  z-index: 1;
   background-image:
-    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.28), transparent),
-    radial-gradient(1px 1px at 78% 18%, rgba(255, 255, 255, 0.22), transparent),
-    radial-gradient(1.2px 1.2px at 36% 74%, rgba(125, 255, 178, 0.22), transparent),
-    radial-gradient(1px 1px at 88% 68%, rgba(255, 255, 255, 0.2), transparent),
-    radial-gradient(1px 1px at 62% 31%, rgba(255, 255, 255, 0.16), transparent);
+    radial-gradient(1px 1px at 14% 22%, rgba(255, 255, 255, 0.3), transparent),
+    radial-gradient(1px 1px at 78% 16%, rgba(255, 255, 255, 0.25), transparent),
+    radial-gradient(1px 1px at 52% 11%, rgba(255, 255, 255, 0.2), transparent),
+    radial-gradient(1px 1px at 31% 28%, rgba(255, 255, 255, 0.18), transparent);
 }
 
 .rg-globe {
   position: absolute;
-  top: 44%;
+  z-index: 1;
+  top: 46%;
   left: 50%;
-  width: min(560px, 92vw);
-  height: min(560px, 92vw);
+  width: min(460px, 84vw);
+  height: min(460px, 84vw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(60, 230, 138, 0.12);
-  background:
-    radial-gradient(circle at 38% 35%, rgba(60, 230, 138, 0.09), rgba(10, 28, 32, 0.35) 55%, rgba(4, 9, 12, 0.7) 100%);
-  box-shadow:
-    inset 0 0 80px rgba(60, 230, 138, 0.07),
-    0 0 120px rgba(24, 120, 80, 0.14);
+  background: radial-gradient(circle, rgba(60, 230, 138, 0.08) 0%, rgba(60, 230, 138, 0) 68%);
 }
 
-.rg-globe-grid {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background-image:
-    repeating-linear-gradient(0deg, transparent, transparent 42px, rgba(60, 230, 138, 0.045) 42px, rgba(60, 230, 138, 0.045) 43px),
-    repeating-linear-gradient(90deg, transparent, transparent 42px, rgba(60, 230, 138, 0.045) 42px, rgba(60, 230, 138, 0.045) 43px);
-  mask-image: radial-gradient(circle, #000 55%, transparent 72%);
-}
-
+.rg-globe-grid,
 .rg-orbit {
-  position: absolute;
-  inset: 14%;
-  border-radius: 50%;
-  border: 1px dashed rgba(60, 230, 138, 0.14);
-}
-
-.rg-orbit-2 {
-  inset: 28%;
-  border-style: solid;
-  border-color: rgba(60, 230, 138, 0.08);
+  display: none;
 }
 
 .rg-node {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 10px;
-  height: 10px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: var(--live);
-  box-shadow: 0 0 18px var(--live), 0 0 40px var(--live-glow);
-  opacity: 0.45;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  display: none;
 }
 
 .rg-node-pulse {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 120px;
-  height: 120px;
+  width: 112px;
+  height: 112px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 1px solid rgba(60, 230, 138, 0.35);
+  border: 1px solid rgba(60, 230, 138, 0.42);
   opacity: 0;
-}
-
-body.is-playing .rg-node {
-  opacity: 1;
 }
 
 body.is-playing .rg-node-pulse {
   opacity: 1;
-  animation: rgPulse 2.6s ease-out infinite;
+  animation: rgPulse 2.8s ease-out infinite;
 }
 
 @keyframes rgPulse {
@@ -246,8 +238,8 @@ body.is-playing .rg-live-dot {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 20px 10px;
-  gap: 10px;
+  padding: 6px 10px;
+  gap: 7px;
 }
 
 .status-pill {
@@ -305,17 +297,47 @@ body.is-playing .rg-live-dot {
 }
 
 .rg-station-title {
-  margin: 4px 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 5.5vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  line-height: 1.06;
+  margin: 4px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.neon-svg {
+  width: min(520px, 88vw);
+  height: auto;
+  overflow: visible;
+  display: block;
+}
+
+.neon-strokes path {
+  stroke: #7eff6b;
+  opacity: 0.92;
+  animation: neonHum 4.8s ease-in-out infinite alternate;
+}
+
+.neon-core path {
+  stroke: #effff0;
+  opacity: 0.95;
+}
+
+body.is-playing .neon-strokes path {
+  stroke: #8cff73;
+  animation: neonHum 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes neonHum {
+  0% {
+    opacity: 0.86;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 
 .rg-station-sub {
-  margin: 0 0 12px;
-  font-size: 14px;
+  margin: 0 0 6px;
+  font-size: 13.5px;
   color: var(--text-muted);
 }
 
@@ -387,17 +409,18 @@ body.is-playing .rg-live-dot {
 .rg-hint {
   margin: 6px 0 0;
   font-size: 13px;
-  color: var(--text-dim);
+  color: rgba(235, 246, 240, 0.72);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
 /* Bottom Floating Player Bar */
 .rg-dock {
   border-radius: 22px;
-  border: 1px solid var(--border);
-  background: var(--surface-strong);
-  backdrop-filter: blur(20px);
+  border: 1px solid rgba(125, 255, 178, 0.18);
+  background: rgba(6, 14, 19, 0.56);
+  backdrop-filter: blur(14px) saturate(1.15);
   padding: 16px 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -419,44 +442,8 @@ body.is-playing .rg-live-dot {
   gap: 3px;
 }
 
-.rg-track-kicker {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-dim);
-}
-
-.vocal-badge {
-  padding: 1px 7px;
-  border-radius: 999px;
-  border: 1px solid rgba(60, 230, 138, 0.4);
-  background: rgba(60, 230, 138, 0.12);
-  color: var(--live);
-  font-size: 9.5px;
-  font-weight: 600;
-}
-
-.sync-pill {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(60, 230, 138, 0.4);
-  background: rgba(60, 230, 138, 0.12);
-  color: var(--live);
-  cursor: pointer;
-}
-
 .rg-track-title {
-  font-family: var(--font-display);
+  font-family: var(--font-ui);
   font-size: 16.5px;
   font-weight: 600;
   color: var(--text);
