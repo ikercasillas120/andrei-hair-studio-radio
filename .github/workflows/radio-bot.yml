@@ -1,1 +1,39 @@
-# placeholder
+name: 24/7 Radio Curator Bot
+
+on:
+  schedule:
+    # Rulează zilnic la 04:00 UTC (06:00/07:00 ora României)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  curate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run Radio Curator Bot
+        run: node scripts/radio-bot.mjs
+        env:
+          BOT_MAX_NEW: "25"
+
+      - name: Commit & Push updated playlist
+        run: |
+          git config user.name "Palm Island Radio Bot"
+          git config user.email "radio-bot@users.noreply.github.com"
+          if ! git diff --quiet config.js; then
+            git add config.js
+            git commit -m "chore(radio-bot): update 24/7 EDM & vocal playlist"
+            git push
+          else
+            echo "No playlist changes."
+          fi
