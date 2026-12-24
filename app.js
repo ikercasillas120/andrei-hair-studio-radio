@@ -93,7 +93,6 @@
   if (stationNameEl && !stationNameEl.classList.contains("neon-sign")) {
     stationNameEl.textContent = stationName;
   }
-  document.getElementById("stationLocation").textContent = cfg.location || "România • 24/7";
   document.getElementById("frequencyLabel").textContent = cfg.frequencyLabel || "LIVE • WEB";
 
   if (streamUrls.length === 0 && !isPlaylistMode) {

@@ -55,11 +55,28 @@ body {
 .rg-backdrop::before {
   content: "";
   position: absolute;
-  inset: -2%;
-  background: url("assets/island-bg.jpg") center 84% / cover no-repeat;
-  transform-origin: center 75%;
+  top: -6%;
+  bottom: 10%;
+  left: -2%;
+  right: -2%;
+  background: url("assets/island-bg.jpg") center 76% / cover no-repeat;
+  transform-origin: center 70%;
   animation: rgIslandBreathe 34s ease-in-out infinite alternate;
   filter: saturate(1.12) brightness(1.06);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 78%, transparent 100%);
+}
+
+@media (max-width: 760px), (orientation: portrait) {
+  .rg-backdrop::before {
+    inset: -2%;
+    background-image: url("assets/island-bg-mobile.jpg");
+    background-position: center 44%;
+    background-size: cover;
+    transform-origin: center 50%;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
 }
 
 .rg-backdrop::after {
@@ -333,12 +350,6 @@ body.is-playing .neon-strokes path {
   100% {
     opacity: 1;
   }
-}
-
-.rg-station-sub {
-  margin: 0 0 6px;
-  font-size: 13.5px;
-  color: var(--text-muted);
 }
 
 .rg-hero-play {
