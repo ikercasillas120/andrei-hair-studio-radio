@@ -120,43 +120,6 @@ body {
   background: radial-gradient(circle, rgba(60, 230, 138, 0.08) 0%, rgba(60, 230, 138, 0) 68%);
 }
 
-.rg-globe-grid,
-.rg-orbit {
-  display: none;
-}
-
-.rg-node {
-  display: none;
-}
-
-.rg-node-pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 112px;
-  height: 112px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  border: 1px solid rgba(60, 230, 138, 0.42);
-  opacity: 0;
-}
-
-body.is-playing .rg-node-pulse {
-  opacity: 1;
-  animation: rgPulse 2.8s ease-out infinite;
-}
-
-@keyframes rgPulse {
-  0% {
-    transform: translate(-50%, -50%) scale(0.35);
-    opacity: 0.75;
-  }
-  100% {
-    transform: translate(-50%, -50%) scale(2.1);
-    opacity: 0;
-  }
-}
-
 /* Main shell */
 .rg-shell {
   position: relative;
