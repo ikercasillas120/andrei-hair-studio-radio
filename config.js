@@ -1,6 +1,6 @@
 /**
  * Configurația radioului tău online (Palm Island Radio — 24/7).
- * 223 piese unice (~15.8 ore rotație fără repetiții): 85 piese cu voce + 138 instrumentale (46 EDM),
+ * 248 piese unice (~17.5 ore rotație fără repetiții): 97 piese cu voce + 151 instrumentale (65 EDM),
  * 100% legal (CC BY / CC BY-SA / CC BY-ND / CC0) pentru difuzare în salon.
  * Actualizat automat de Robotul de Radio (scripts/radio-bot.mjs).
  */
@@ -8,7 +8,7 @@ window.RADIO_CONFIG = {
   "name": "Palm Island Radio",
   "location": "România • 24/7",
   "tagline": "EDM • Vocal House • Smooth Lounge • Cuba",
-  "genre": "223 piese • 85 cu voce • 46 EDM • ~15.8h nonstop",
+  "genre": "248 piese • 97 cu voce • 65 EDM • ~17.5h nonstop",
   "frequencyLabel": "PALM ISLAND RADIO • LIVE",
   "description": "Palm Island Radio — radio online 24/7, relaxant, mix continuu fără reclame.",
   "streamUrl": "",
@@ -110,12 +110,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/01-1483585-Seth%20Power-Casanova.mp3"
     },
     {
-      "title": "Inception",
-      "artist": "MKHLSDRV",
+      "title": "Ligia is alone tonight",
+      "artist": "Christy Lamartine",
       "style": "dance",
-      "duration": 228,
+      "duration": 153,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-463969/01-1903853-MKHLSDRV-MKHLSDRV%20%C2%97%20Inception.mp3"
+      "url": "https://archive.org/download/jamendo-169682/01-1458715-Christy%20Lamartine-Ligia%20is%20alone%20tonight.mp3"
     },
     {
       "title": "Survival Mode",
@@ -126,6 +126,14 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-143995/01-1197221-Jake%20Evans%20Producer-Survival%20Mode.mp3"
     },
     {
+      "title": "Remember me (Original mix)",
+      "artist": "Alex Heat",
+      "style": "edm",
+      "duration": 443,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-111066/01-945671-Alex%20Heat-Alex%20Heat%20-%20Remember%20me%20_Original%20mix_.mp3"
+    },
+    {
       "title": "Fugue State",
       "artist": "Emerald Park",
       "style": "smooth",
@@ -134,12 +142,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-136372/01-1135660-Emerald%20Park-Fugue%20State.mp3"
     },
     {
-      "title": "Last Day Of Summer (Original Mix)(Progressive House)",
-      "artist": "Jack Greenwood",
-      "style": "edm",
-      "duration": 360,
+      "title": "Overture",
+      "artist": "Yuri V. Antonov",
+      "style": "dance",
+      "duration": 157,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-361169/01-1432596-Jack%20Greenwood-Jack%20Greenwood%20-%20Last%20Day%20Of%20Summer%20_Original%20Mix__Progressive%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-138238/01-1152275-Yuri%20V.%20Antonov-Overture.mp3"
     },
     {
       "title": "Party in the Air ( Ibiza Mix )",
@@ -150,6 +158,14 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-146692/03-1223050-Hasenchat-28%20Party%20in%20the%20Air%20_%20Ibiza%20Mix%20_.mp3"
     },
     {
+      "title": "Inception",
+      "artist": "MKHLSDRV",
+      "style": "dance",
+      "duration": 228,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-463969/01-1903853-MKHLSDRV-MKHLSDRV%20%C2%97%20Inception.mp3"
+    },
+    {
       "title": "Invisible Man",
       "artist": "Thoola",
       "style": "smooth",
@@ -158,12 +174,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-117439/01-998388-Thoola-Invisible%20Man.mp3"
     },
     {
-      "title": "South Korea",
-      "artist": "BLACK BOX",
+      "title": "Last Day Of Summer (Original Mix)(Progressive House)",
+      "artist": "Jack Greenwood",
       "style": "edm",
-      "duration": 252,
+      "duration": 360,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-458003/01-1891466-BLACK%20BOX-BLACK%20BOX%20-%20South%20Korea.mp3"
+      "url": "https://archive.org/download/jamendo-361169/01-1432596-Jack%20Greenwood-Jack%20Greenwood%20-%20Last%20Day%20Of%20Summer%20_Original%20Mix__Progressive%20House_.mp3"
     },
     {
       "title": "Monotony (Original Mix)(Deep House)",
@@ -174,12 +190,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-186767/02-1674328-Spencer%20Newton-Spencer%20Newton%20-%20Monotony%20_Original%20Mix__Deep%20House_.mp3"
     },
     {
-      "title": "Before You Let Me Go (Germer Tropical House Remix)",
-      "artist": "Germer",
+      "title": "South Korea",
+      "artist": "BLACK BOX",
       "style": "edm",
-      "duration": 282,
+      "duration": 252,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-285810/01-1185261-Germer-Before%20You%20Let%20Me%20Go%20_Germer%20Tropical%20House%20Remix_.mp3"
+      "url": "https://archive.org/download/jamendo-458003/01-1891466-BLACK%20BOX-BLACK%20BOX%20-%20South%20Korea.mp3"
     },
     {
       "title": "Suburban Outlaw",
@@ -190,12 +206,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155946/01-1313447-Forget%20the%20Whale-Suburban%20Outlaw.mp3"
     },
     {
-      "title": "Bring back tha funk",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 277,
+      "title": "Before You Let Me Go (Germer Tropical House Remix)",
+      "artist": "Germer",
+      "style": "edm",
+      "duration": 282,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-176235/03-1540296-Oilboy_s%20Aftersun-Bring%20back%20tha%20funk.mp3"
+      "url": "https://archive.org/download/jamendo-285810/01-1185261-Germer-Before%20You%20Let%20Me%20Go%20_Germer%20Tropical%20House%20Remix_.mp3"
     },
     {
       "title": "Deadly depth (Trance Dramatic)",
@@ -206,12 +222,12 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-157924/01-1336309-AlexZavesa-AleXZavesa%20-%20Deadly%20depth%20_Trance%20Dramatic_.mp3"
     },
     {
-      "title": "In the heat of the night",
-      "artist": "Gigatop Arthur",
+      "title": "Temple of The Dreamers (Vocal Mix)",
+      "artist": "DJ Frankie Holmes",
       "style": "edm",
-      "duration": 205,
+      "duration": 177,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-148628/01-1240103-Gigatop%20Arthur-In%20the%20heat%20of%20the%20night.mp3"
+      "url": "https://archive.org/download/jamendo-374500/01-1278782-DJ%20Frankie%20Holmes-Temple%20of%20The%20Dreamers%20_Vocal%20Mix_.mp3"
     },
     {
       "title": "The Dreamers",
@@ -222,20 +238,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-126405/01-1069008-Josh%20Woodward-The%20Dreamers.mp3"
     },
     {
-      "title": "Love Me Part 1",
-      "artist": "Hasenchat",
+      "title": "Decca T Limitless(Original Mix) Vocal Version",
+      "artist": "Miss Tantrum",
       "style": "edm",
-      "duration": 420,
+      "duration": 280,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-112958/04-961029-Hasenchat-Love%20Me%20Part%201.mp3"
+      "url": "https://archive.org/download/jamendo-301744/01-1214775-Miss%20Tantrum-Decca%20T%20Limitless_Original%20Mix_%20Vocal%20Version.mp3"
     },
     {
-      "title": "Ready, Set, Bass! 2k15 [Electro House]",
-      "artist": "DP",
+      "title": "Journey to the Unknown",
+      "artist": "Terepin",
       "style": "edm",
-      "duration": 332,
+      "duration": 278,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-124936/01-1059235-Terepin-Journey%20to%20the%20Unknown.mp3"
+    },
+    {
+      "title": "Wishing You Would Dance With Me by Steven Booth",
+      "artist": "Steven Booth",
+      "style": "edm",
+      "duration": 147,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-153306/03-1285503-DP-Ready%2C%20Set%2C%20Bass_%202k15%20_Electro%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-191661/04-1738589-Steven%20Booth-Wishing%20You%20Would%20Dance%20With%20Me%20by%20Steven%20Booth.mp3"
     },
     {
       "title": "My Secret Place",
@@ -246,28 +270,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/02-1302971-Complicated%20People-My%20Secret%20Place.mp3"
     },
     {
-      "title": "Feel So High (Original Mix)(Deep House)",
-      "artist": "Spencer Newton",
-      "style": "edm",
-      "duration": 272,
-      "vocal": true,
-      "url": "https://archive.org/download/jamendo-186767/03-1674327-Spencer%20Newton-Spencer%20Newton%20-%20Feel%20So%20High%20_Original%20Mix__Deep%20House_.mp3"
-    },
-    {
-      "title": "back to the Future (Retrowave/Synthwave)",
-      "artist": "A N G R Y T O Y S",
-      "style": "edm",
-      "duration": 187,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-490601/01-1963384-A%20N%20G%20R%20Y%20T%20O%20Y%20S-A%20N%20G%20R%20Y%20T%20O%20Y%20S%20-%20back%20to%20the%20Future%20_Retrowave_Synthwave_.mp3"
-    },
-    {
-      "title": "Put it here",
+      "title": "Bring back tha funk",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 319,
+      "duration": 277,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-176235/04-1540297-Oilboy_s%20Aftersun-Put%20it%20here.mp3"
+      "url": "https://archive.org/download/jamendo-176235/03-1540296-Oilboy_s%20Aftersun-Bring%20back%20tha%20funk.mp3"
+    },
+    {
+      "title": "Big Room Blitz",
+      "artist": "One Milk",
+      "style": "edm",
+      "duration": 231,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-470388/01-1918479-One%20Milk-Big%20Room%20Blitz.mp3"
+    },
+    {
+      "title": "Love Me Part 1",
+      "artist": "Hasenchat",
+      "style": "edm",
+      "duration": 420,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-112958/04-961029-Hasenchat-Love%20Me%20Part%201.mp3"
     },
     {
       "title": "Rumbaluna",
@@ -278,20 +302,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-115472/02-980592-MrJuan-Rumbaluna.mp3"
     },
     {
-      "title": "Stand By Me",
+      "title": "In the heat of the night",
       "artist": "Gigatop Arthur",
       "style": "edm",
-      "duration": 225,
+      "duration": 205,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-163652/01-1397430-Gigatop%20Arthur-Stand%20By%20Me.mp3"
+      "url": "https://archive.org/download/jamendo-148628/01-1240103-Gigatop%20Arthur-In%20the%20heat%20of%20the%20night.mp3"
     },
     {
-      "title": "Buchfink ( EDM Mix )",
-      "artist": "Hasenchat",
+      "title": "Electrokution",
+      "artist": "DJ Frankie Holmes",
       "style": "edm",
-      "duration": 443,
+      "duration": 320,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-153362/01-1286060-DJ%20Frankie%20Holmes-Electrokution.mp3"
+    },
+    {
+      "title": "Feel So High (Original Mix)(Deep House)",
+      "artist": "Spencer Newton",
+      "style": "edm",
+      "duration": 272,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-145818/01-1215435-Hasenchat-02%20Buchfink%20_%20EDM%20Mix%20_.mp3"
+      "url": "https://archive.org/download/jamendo-186767/03-1674327-Spencer%20Newton-Spencer%20Newton%20-%20Feel%20So%20High%20_Original%20Mix__Deep%20House_.mp3"
     },
     {
       "title": "Messes",
@@ -302,28 +334,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/02-1483586-Seth%20Power-Messes.mp3"
     },
     {
-      "title": "The Way of Knowing 2k15 [Electro House]",
+      "title": "Ready, Set, Bass! 2k15 [Electro House]",
       "artist": "DP",
       "style": "edm",
-      "duration": 354,
+      "duration": 332,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-153306/04-1285502-DP-The%20Way%20of%20Knowing%202k15%20_Electro%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-153306/03-1285503-DP-Ready%2C%20Set%2C%20Bass_%202k15%20_Electro%20House_.mp3"
     },
     {
-      "title": "Hey DJ!",
-      "artist": "DJ Kubi",
+      "title": "Werewolf am I by Steven Booth",
+      "artist": "Steven Booth",
       "style": "edm",
-      "duration": 228,
+      "duration": 212,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-244175/01-1206891-DJ%20Kubi-Hey%20DJ_.mp3"
+      "url": "https://archive.org/download/jamendo-191661/01-1738581-Steven%20Booth-Werewolf%20am%20I%20by%20Steven%20Booth.mp3"
     },
     {
-      "title": "We Need A Speed (Original Mix)(Electro House)",
-      "artist": "Spencer Newton",
-      "style": "edm",
-      "duration": 270,
+      "title": "Second version",
+      "artist": "Christy Lamartine",
+      "style": "dance",
+      "duration": 179,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-186765/05-1674273-Spencer%20Newton-Spencer%20Newton%20-%20We%20Need%20A%20Speed%20_Original%20Mix__Electro%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-169682/02-1458718-Christy%20Lamartine-45%20Second%20version.mp3"
     },
     {
       "title": "Never Again",
@@ -334,28 +366,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-136372/02-1135661-Emerald%20Park-Never%20Again.mp3"
     },
     {
-      "title": "Open Sesame",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 374,
-      "vocal": true,
-      "url": "https://archive.org/download/jamendo-176235/06-1540295-Oilboy_s%20Aftersun-Open%20Sesame.mp3"
-    },
-    {
-      "title": "Never say [Deep House] (Original mix)",
-      "artist": "Mast",
-      "style": "edm",
-      "duration": 198,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-216657/01-1377417-Mast-Never%20say%20%20_Deep%20House_%20_Original%20mix_.mp3"
-    },
-    {
-      "title": "Fitis ( Deep House Mix )",
-      "artist": "Hasenchat",
+      "title": "A simple desire (Original mix)",
+      "artist": "Alex Heat",
       "style": "edm",
       "duration": 356,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-145818/23-1215444-Hasenchat-07%20Fitis%20_%20Deep%20House%20Mix%20_.mp3"
+      "url": "https://archive.org/download/jamendo-111066/02-945672-Alex%20Heat-Alex%20Heat%20-%20A%20simple%20desire%20_Original%20mix_.mp3"
+    },
+    {
+      "title": "back to the Future (Retrowave/Synthwave)",
+      "artist": "A N G R Y T O Y S",
+      "style": "edm",
+      "duration": 187,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-490601/01-1963384-A%20N%20G%20R%20Y%20T%20O%20Y%20S-A%20N%20G%20R%20Y%20T%20O%20Y%20S%20-%20back%20to%20the%20Future%20_Retrowave_Synthwave_.mp3"
+    },
+    {
+      "title": "Fireplace fades out",
+      "artist": "Yuri V. Antonov",
+      "style": "dance",
+      "duration": 149,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-138238/02-1152263-Yuri%20V.%20Antonov-Fireplace%20fades%20out.mp3"
     },
     {
       "title": "Skeleton",
@@ -366,28 +398,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-117439/02-998390-Thoola-Skeleton.mp3"
     },
     {
-      "title": "Drop da beat",
+      "title": "Put it here",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 419,
+      "duration": 319,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-176235/07-1540301-Oilboy_s%20Aftersun-Drop%20da%20beat.mp3"
+      "url": "https://archive.org/download/jamendo-176235/04-1540297-Oilboy_s%20Aftersun-Put%20it%20here.mp3"
     },
     {
-      "title": "INELST - Euphoria",
-      "artist": "Three Lines",
+      "title": "Hey DJ!",
+      "artist": "DJ Kubi",
       "style": "edm",
-      "duration": 281,
+      "duration": 228,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-172600/01-1497017-Three%20Lines-INELST%20-%20Euphoria.mp3"
+      "url": "https://archive.org/download/jamendo-244175/01-1206891-DJ%20Kubi-Hey%20DJ_.mp3"
     },
     {
-      "title": "Feldsperling ( EDM Mix )",
+      "title": "Buchfink ( EDM Mix )",
       "artist": "Hasenchat",
       "style": "edm",
-      "duration": 409,
+      "duration": 443,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-145818/24-1215440-Hasenchat-06%20Feldsperling%20_%20EDM%20Mix%20_.mp3"
+      "url": "https://archive.org/download/jamendo-145818/01-1215435-Hasenchat-02%20Buchfink%20_%20EDM%20Mix%20_.mp3"
     },
     {
       "title": "I Know Where You've Been",
@@ -398,28 +430,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155946/02-1313448-Forget%20the%20Whale-I%20Know%20Where%20You_ve%20Been.mp3"
     },
     {
-      "title": "Do I need U",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 384,
-      "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/02-1321712-Oilboy_s%20Aftersun-Do%20I%20need%20U.mp3"
-    },
-    {
-      "title": "Scarlet Miracle (Original Mix)(Deep House)",
-      "artist": "Jack Greenwood",
+      "title": "Stand By Me",
+      "artist": "Gigatop Arthur",
       "style": "edm",
-      "duration": 320,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-316588/01-1432177-Jack%20Greenwood-Jack%20Greenwood%20-%20Scarlet%20Miracle%20_Original%20Mix__Deep%20House_.mp3"
+      "duration": 225,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-163652/01-1397430-Gigatop%20Arthur-Stand%20By%20Me.mp3"
     },
     {
-      "title": "Keep swinging",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 191,
+      "title": "Never say [Deep House] (Original mix)",
+      "artist": "Mast",
+      "style": "edm",
+      "duration": 198,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-216657/01-1377417-Mast-Never%20say%20%20_Deep%20House_%20_Original%20mix_.mp3"
+    },
+    {
+      "title": "We Need A Speed (Original Mix)(Electro House)",
+      "artist": "Spencer Newton",
+      "style": "edm",
+      "duration": 270,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/04-1321708-Oilboy_s%20Aftersun-Keep%20swinging.mp3"
+      "url": "https://archive.org/download/jamendo-186765/05-1674273-Spencer%20Newton-Spencer%20Newton%20-%20We%20Need%20A%20Speed%20_Original%20Mix__Electro%20House_.mp3"
     },
     {
       "title": "Sitcom",
@@ -430,28 +462,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/03-1302977-Complicated%20People-Sitcom.mp3"
     },
     {
-      "title": "A love bizarre",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 292,
-      "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/05-1321710-Oilboy_s%20Aftersun-A%20love%20bizarre.mp3"
-    },
-    {
-      "title": "Neon Mirage - Archer Sounds",
-      "artist": "Archer Sounds",
+      "title": "The Way of Knowing 2k15 [Electro House]",
+      "artist": "DP",
       "style": "edm",
-      "duration": 240,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-599475/01-2244598-Archer%20Sounds-Neon%20Mirage%20-%20Archer%20Sounds.mp3"
+      "duration": 354,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-153306/04-1285502-DP-The%20Way%20of%20Knowing%202k15%20_Electro%20House_.mp3"
     },
     {
-      "title": "House music is the answer",
-      "artist": "Oilboy's Aftersun",
+      "title": "INELST - Euphoria",
+      "artist": "Three Lines",
+      "style": "edm",
+      "duration": 281,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-172600/01-1497017-Three%20Lines-INELST%20-%20Euphoria.mp3"
+    },
+    {
+      "title": "Days and nights",
+      "artist": "Christy Lamartine",
       "style": "dance",
-      "duration": 393,
+      "duration": 155,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/06-1321707-Oilboy_s%20Aftersun-House%20music%20is%20the%20answer.mp3"
+      "url": "https://archive.org/download/jamendo-169682/05-1462127-Christy%20Lamartine-Days%20and%20nights.mp3"
     },
     {
       "title": "King Kong Man",
@@ -462,28 +494,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-115472/03-980586-MrJuan-King%20Kong%20Man.mp3"
     },
     {
-      "title": "So high",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 410,
-      "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/07-1321713-Oilboy_s%20Aftersun-So%20high.mp3"
-    },
-    {
-      "title": "Albeggiare",
-      "artist": "Stefano Mazzola",
+      "title": "Sunlight (Original mix)",
+      "artist": "Alex Heat",
       "style": "edm",
-      "duration": 238,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-144805/01-1205444-Stefano%20Mazzola-Albeggiare.mp3"
+      "duration": 414,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-111066/03-945677-Alex%20Heat-Alex%20Heat%20-%20Sunlight%20_Original%20mix_.mp3"
     },
     {
-      "title": "Dont get me down",
-      "artist": "Oilboy's Aftersun",
+      "title": "Scarlet Miracle (Original Mix)(Deep House)",
+      "artist": "Jack Greenwood",
+      "style": "edm",
+      "duration": 320,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-316588/01-1432177-Jack%20Greenwood-Jack%20Greenwood%20-%20Scarlet%20Miracle%20_Original%20Mix__Deep%20House_.mp3"
+    },
+    {
+      "title": "Spring",
+      "artist": "Yuri V. Antonov",
       "style": "dance",
-      "duration": 405,
+      "duration": 126,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/10-1321716-Oilboy_s%20Aftersun-Dont%20get%20me%20down.mp3"
+      "url": "https://archive.org/download/jamendo-138238/03-1152278-Yuri%20V.%20Antonov-Spring.mp3"
     },
     {
       "title": "Fire",
@@ -494,28 +526,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/03-1483587-Seth%20Power-Fire.mp3"
     },
     {
-      "title": "Together in harmony",
+      "title": "Open Sesame",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 323,
+      "duration": 374,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/13-1321717-Oilboy_s%20Aftersun-Together%20in%20harmony.mp3"
+      "url": "https://archive.org/download/jamendo-176235/06-1540295-Oilboy_s%20Aftersun-Open%20Sesame.mp3"
     },
     {
-      "title": "Cuban Sandwich",
-      "artist": "Kevin MacLeod",
-      "style": "cuba",
-      "duration": 195,
-      "bpm": 80,
-      "file": "Cuban Sandwich.mp3"
+      "title": "Neon Mirage - Archer Sounds",
+      "artist": "Archer Sounds",
+      "style": "edm",
+      "duration": 240,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-599475/01-2244598-Archer%20Sounds-Neon%20Mirage%20-%20Archer%20Sounds.mp3"
     },
     {
-      "title": "Just move that mountain",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 415,
+      "title": "Fitis ( Deep House Mix )",
+      "artist": "Hasenchat",
+      "style": "edm",
+      "duration": 356,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/15-1321725-Oilboy_s%20Aftersun-Just%20move%20that%20mountain.mp3"
+      "url": "https://archive.org/download/jamendo-145818/23-1215444-Hasenchat-07%20Fitis%20_%20Deep%20House%20Mix%20_.mp3"
     },
     {
       "title": "Blue",
@@ -526,28 +558,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-136372/03-1135662-Emerald%20Park-Blue.mp3"
     },
     {
-      "title": "Beat control",
+      "title": "Drop da beat",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 406,
+      "duration": 419,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/16-1321737-Oilboy_s%20Aftersun-Beat%20control.mp3"
+      "url": "https://archive.org/download/jamendo-176235/07-1540301-Oilboy_s%20Aftersun-Drop%20da%20beat.mp3"
     },
     {
-      "title": "VALORANT",
-      "artist": "BLACK BOX",
+      "title": "Albeggiare",
+      "artist": "Stefano Mazzola",
       "style": "edm",
-      "duration": 240,
+      "duration": 238,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-479893/01-1938927-BLACK%20BOX-BLACK%20BOX%20-%20VALORANT.mp3"
+      "url": "https://archive.org/download/jamendo-144805/01-1205444-Stefano%20Mazzola-Albeggiare.mp3"
     },
     {
-      "title": "Youve got the power",
-      "artist": "Oilboy's Aftersun",
-      "style": "dance",
-      "duration": 411,
+      "title": "Feldsperling ( EDM Mix )",
+      "artist": "Hasenchat",
+      "style": "edm",
+      "duration": 409,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/17-1321722-Oilboy_s%20Aftersun-Youve%20got%20the%20power.mp3"
+      "url": "https://archive.org/download/jamendo-145818/24-1215440-Hasenchat-06%20Feldsperling%20_%20EDM%20Mix%20_.mp3"
     },
     {
       "title": "Clockwork People",
@@ -558,28 +590,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-117439/03-998391-Thoola-Clockwork%20People.mp3"
     },
     {
-      "title": "You read me wrong",
+      "title": "Do I need U",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 396,
+      "duration": 384,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/23-1321726-Oilboy_s%20Aftersun-You%20read%20me%20wrong.mp3"
+      "url": "https://archive.org/download/jamendo-156668/02-1321712-Oilboy_s%20Aftersun-Do%20I%20need%20U.mp3"
     },
     {
-      "title": "Don't Stop (Original Mix)(Electro House)",
-      "artist": "Spencer Newton",
+      "title": "Skyfall (Don Vito Mix)",
+      "artist": "Emmanuel Gawd",
       "style": "edm",
-      "duration": 255,
+      "duration": 288,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-186758/01-1674220-Spencer%20Newton-Spencer%20Newton%20-%20Don_t%20Stop%20_Original%20Mix__Electro%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-526526/01-2043057-Emmanuel%20Gawd-Skyfall%20_Don%20Vito%20Mix_.mp3"
     },
     {
-      "title": "Love potion 4 passion",
+      "title": "Keep swinging",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 276,
+      "duration": 191,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/25-1321727-Oilboy_s%20Aftersun-Love%20potion%204%20passion.mp3"
+      "url": "https://archive.org/download/jamendo-156668/04-1321708-Oilboy_s%20Aftersun-Keep%20swinging.mp3"
     },
     {
       "title": "Days",
@@ -590,28 +622,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155946/03-1313449-Forget%20the%20Whale-10%20Days.mp3"
     },
     {
-      "title": "Summer slammer",
+      "title": "A love bizarre",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 277,
+      "duration": 292,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/28-1321733-Oilboy_s%20Aftersun-Summer%20slammer.mp3"
+      "url": "https://archive.org/download/jamendo-156668/05-1321710-Oilboy_s%20Aftersun-A%20love%20bizarre.mp3"
     },
     {
-      "title": "Not Afraid ( Ibiza Mix )",
-      "artist": "Hasenchat",
+      "title": "The Book Of Enoch (Angel's Son Mix)",
+      "artist": "Natural Killers",
       "style": "edm",
-      "duration": 404,
+      "duration": 337,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-146692/04-1223049-Hasenchat-27%20Not%20Afraid%20_%20Ibiza%20Mix%20_.mp3"
+      "url": "https://archive.org/download/jamendo-245928/01-1309015-Natural%20Killers-Natural%20Killers%20-%20The%20Book%20Of%20Enoch%20_Angel_s%20Son%20Mix_.mp3"
     },
     {
-      "title": "Dont handle with care",
+      "title": "House music is the answer",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 255,
+      "duration": 393,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/29-1321738-Oilboy_s%20Aftersun-Dont%20handle%20with%20care.mp3"
+      "url": "https://archive.org/download/jamendo-156668/06-1321707-Oilboy_s%20Aftersun-House%20music%20is%20the%20answer.mp3"
     },
     {
       "title": "Complicated People",
@@ -622,28 +654,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/04-1302978-Complicated%20People-Complicated%20People.mp3"
     },
     {
-      "title": "Yeb! (Party version)",
+      "title": "So high",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 282,
+      "duration": 410,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/32-1321746-Oilboy_s%20Aftersun-Yeb_%20_Party%20version_.mp3"
+      "url": "https://archive.org/download/jamendo-156668/07-1321713-Oilboy_s%20Aftersun-So%20high.mp3"
     },
     {
-      "title": "Piano - DnB",
-      "artist": "Jake Evans Producer",
-      "style": "edm",
-      "duration": 137,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-143995/02-1197203-Jake%20Evans%20Producer-Piano%20-%20DnB.mp3"
+      "title": "Cuban Sandwich",
+      "artist": "Kevin MacLeod",
+      "style": "cuba",
+      "duration": 195,
+      "bpm": 80,
+      "file": "Cuban Sandwich.mp3"
     },
     {
-      "title": "Getting wilder by the minute",
+      "title": "Dont get me down",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 296,
+      "duration": 405,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/33-1321744-Oilboy_s%20Aftersun-Getting%20wilder%20by%20the%20minute.mp3"
+      "url": "https://archive.org/download/jamendo-156668/10-1321716-Oilboy_s%20Aftersun-Dont%20get%20me%20down.mp3"
     },
     {
       "title": "Cumbia Chicana",
@@ -654,28 +686,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-115472/04-980590-MrJuan-Cumbia%20Chicana%20.mp3"
     },
     {
-      "title": "When your world is getting crazy",
+      "title": "Together in harmony",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 350,
+      "duration": 323,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/34-1321741-Oilboy_s%20Aftersun-When%20your%20world%20is%20getting%20crazy.mp3"
+      "url": "https://archive.org/download/jamendo-156668/13-1321717-Oilboy_s%20Aftersun-Together%20in%20harmony.mp3"
     },
     {
-      "title": "Lo squalo (EDM)",
-      "artist": "AlexZavesa",
+      "title": "VALORANT",
+      "artist": "BLACK BOX",
       "style": "edm",
-      "duration": 304,
+      "duration": 240,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-157924/02-1336314-AlexZavesa-AleXZavesa%20-%20Lo%20squalo%20_EDM_.mp3"
+      "url": "https://archive.org/download/jamendo-479893/01-1938927-BLACK%20BOX-BLACK%20BOX%20-%20VALORANT.mp3"
     },
     {
-      "title": "Wont U do it",
+      "title": "Just move that mountain",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 396,
+      "duration": 415,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/37-1321742-Oilboy_s%20Aftersun-Wont%20U%20do%20it.mp3"
+      "url": "https://archive.org/download/jamendo-156668/15-1321725-Oilboy_s%20Aftersun-Just%20move%20that%20mountain.mp3"
     },
     {
       "title": "Who",
@@ -686,28 +718,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/04-1483588-Seth%20Power-Who.mp3"
     },
     {
-      "title": "You are so.....(Raw mix)",
+      "title": "Beat control",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 413,
+      "duration": 406,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/38-1321740-Oilboy_s%20Aftersun-You%20are%20so....._Raw%20mix_.mp3"
+      "url": "https://archive.org/download/jamendo-156668/16-1321737-Oilboy_s%20Aftersun-Beat%20control.mp3"
     },
     {
-      "title": "Brain Dance",
-      "artist": "Kevin MacLeod",
-      "style": "dance",
-      "duration": 215,
-      "bpm": 124,
-      "file": "Brain Dance.mp3"
+      "title": "Don't Stop (Original Mix)(Electro House)",
+      "artist": "Spencer Newton",
+      "style": "edm",
+      "duration": 255,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-186758/01-1674220-Spencer%20Newton-Spencer%20Newton%20-%20Don_t%20Stop%20_Original%20Mix__Electro%20House_.mp3"
     },
     {
-      "title": "Just before closing time",
+      "title": "Youve got the power",
       "artist": "Oilboy's Aftersun",
       "style": "dance",
-      "duration": 200,
+      "duration": 411,
       "vocal": true,
-      "url": "https://archive.org/download/jamendo-156668/39-1321745-Oilboy_s%20Aftersun-Just%20before%20closing%20time.mp3"
+      "url": "https://archive.org/download/jamendo-156668/17-1321722-Oilboy_s%20Aftersun-Youve%20got%20the%20power.mp3"
     },
     {
       "title": "Black Box",
@@ -718,6 +750,30 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-136372/04-1135663-Emerald%20Park-Black%20Box.mp3"
     },
     {
+      "title": "You read me wrong",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 396,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/23-1321726-Oilboy_s%20Aftersun-You%20read%20me%20wrong.mp3"
+    },
+    {
+      "title": "Not Afraid ( Ibiza Mix )",
+      "artist": "Hasenchat",
+      "style": "edm",
+      "duration": 404,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-146692/04-1223049-Hasenchat-27%20Not%20Afraid%20_%20Ibiza%20Mix%20_.mp3"
+    },
+    {
+      "title": "Love potion 4 passion",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 276,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/25-1321727-Oilboy_s%20Aftersun-Love%20potion%204%20passion.mp3"
+    },
+    {
       "title": "Clutching Hand",
       "artist": "Thoola",
       "style": "smooth",
@@ -726,12 +782,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-117439/04-998387-Thoola-Clutching%20Hand.mp3"
     },
     {
-      "title": "Android",
-      "artist": "BLACK BOX",
+      "title": "Summer slammer",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 277,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/28-1321733-Oilboy_s%20Aftersun-Summer%20slammer.mp3"
+    },
+    {
+      "title": "Piano - DnB",
+      "artist": "Jake Evans Producer",
       "style": "edm",
-      "duration": 297,
+      "duration": 137,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-457156/01-1889706-BLACK%20BOX-BLACK%20BOX%20-%20Android.mp3"
+      "url": "https://archive.org/download/jamendo-143995/02-1197203-Jake%20Evans%20Producer-Piano%20-%20DnB.mp3"
+    },
+    {
+      "title": "Dont handle with care",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 255,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/29-1321738-Oilboy_s%20Aftersun-Dont%20handle%20with%20care.mp3"
     },
     {
       "title": "A Disney Kind of Love",
@@ -742,12 +814,60 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/06-1302980-Complicated%20People-A%20Disney%20Kind%20of%20Love.mp3"
     },
     {
+      "title": "Yeb! (Party version)",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 282,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/32-1321746-Oilboy_s%20Aftersun-Yeb_%20_Party%20version_.mp3"
+    },
+    {
+      "title": "Lo squalo (EDM)",
+      "artist": "AlexZavesa",
+      "style": "edm",
+      "duration": 304,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-157924/02-1336314-AlexZavesa-AleXZavesa%20-%20Lo%20squalo%20_EDM_.mp3"
+    },
+    {
+      "title": "Getting wilder by the minute",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 296,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/33-1321744-Oilboy_s%20Aftersun-Getting%20wilder%20by%20the%20minute.mp3"
+    },
+    {
       "title": "Masterbrain",
       "artist": "MrJuan",
       "style": "cuba",
       "duration": 177,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-115472/05-980588-MrJuan-Masterbrain.mp3"
+    },
+    {
+      "title": "When your world is getting crazy",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 350,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/34-1321741-Oilboy_s%20Aftersun-When%20your%20world%20is%20getting%20crazy.mp3"
+    },
+    {
+      "title": "Interstellar Waves (Original Mix)",
+      "artist": "Terepin",
+      "style": "edm",
+      "duration": 321,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-124936/02-1059232-Terepin-Interstellar%20Waves%20_Original%20Mix_.mp3"
+    },
+    {
+      "title": "Wont U do it",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 396,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/37-1321742-Oilboy_s%20Aftersun-Wont%20U%20do%20it.mp3"
     },
     {
       "title": "Only Life",
@@ -758,12 +878,28 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/05-1483589-Seth%20Power-Only%20Life.mp3"
     },
     {
-      "title": "Right Now (Original Mix)(Electro House)",
-      "artist": "Spencer Newton",
+      "title": "You are so.....(Raw mix)",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 413,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/38-1321740-Oilboy_s%20Aftersun-You%20are%20so....._Raw%20mix_.mp3"
+    },
+    {
+      "title": "No Friends",
+      "artist": "DJ Frankie Holmes",
       "style": "edm",
-      "duration": 300,
+      "duration": 176,
       "vocal": false,
-      "url": "https://archive.org/download/jamendo-186758/02-1674218-Spencer%20Newton-Spencer%20Newton%20-%20Right%20Now%20_Original%20Mix__Electro%20House_.mp3"
+      "url": "https://archive.org/download/jamendo-153362/02-1286063-DJ%20Frankie%20Holmes-No%20Friends.mp3"
+    },
+    {
+      "title": "Just before closing time",
+      "artist": "Oilboy's Aftersun",
+      "style": "dance",
+      "duration": 200,
+      "vocal": true,
+      "url": "https://archive.org/download/jamendo-156668/39-1321745-Oilboy_s%20Aftersun-Just%20before%20closing%20time.mp3"
     },
     {
       "title": "Rules of Engagement",
@@ -782,20 +918,20 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-117439/05-998389-Thoola-Boulders%20and%20Flames.mp3"
     },
     {
+      "title": "Dreamland (21st Century Big Room Remix)",
+      "artist": "One Milk",
+      "style": "edm",
+      "duration": 267,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-470388/02-1918525-One%20Milk-Dreamland%20_21st%20Century%20Big%20Room%20Remix_.mp3"
+    },
+    {
       "title": "One Tough Broad",
       "artist": "Complicated People",
       "style": "smooth",
       "duration": 162,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-155012/07-1302989-Complicated%20People-One%20Tough%20Broad.mp3"
-    },
-    {
-      "title": "Miami ( Espanol Mix )",
-      "artist": "Hasenchat",
-      "style": "edm",
-      "duration": 330,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-146692/05-1223045-Hasenchat-26%20Miami%20_%20Espanol%20Mix%20_.mp3"
     },
     {
       "title": "UFO Party",
@@ -814,20 +950,20 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-171527/06-1483590-Seth%20Power-Stay.mp3"
     },
     {
+      "title": "Winter Birdsongz by Steven Booth",
+      "artist": "Steven Booth",
+      "style": "edm",
+      "duration": 252,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-191661/03-1738598-Steven%20Booth-Winter%20Birdsongz%20by%20Steven%20Booth.mp3"
+    },
+    {
       "title": "Just Beyond That Door",
       "artist": "Complicated People",
       "style": "smooth",
       "duration": 193,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-155012/08-1302990-Complicated%20People-Just%20Beyond%20That%20Door.mp3"
-    },
-    {
-      "title": "Source",
-      "artist": "Jake Evans Producer",
-      "style": "edm",
-      "duration": 236,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-143995/07-1197205-Jake%20Evans%20Producer-Source.mp3"
     },
     {
       "title": "Muchacha Chacha",
@@ -846,20 +982,20 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/09-1302991-Complicated%20People-Catch%20Me%20If%20I%20Fall.mp3"
     },
     {
+      "title": "Brain Dance",
+      "artist": "Kevin MacLeod",
+      "style": "dance",
+      "duration": 215,
+      "bpm": 124,
+      "file": "Brain Dance.mp3"
+    },
+    {
       "title": "Est ce que ça vous plait ?",
       "artist": "MrJuan",
       "style": "cuba",
       "duration": 210,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-115472/08-980594-MrJuan-Est%20ce%20que%20ca%20vous%20plait%20_.mp3"
-    },
-    {
-      "title": "Millenium (Trance)",
-      "artist": "AlexZavesa",
-      "style": "edm",
-      "duration": 300,
-      "vocal": false,
-      "url": "https://archive.org/download/jamendo-157924/03-1336310-AlexZavesa-AleXZavesa%20-%20Millenium%20_Trance_.mp3"
     },
     {
       "title": "I Want To Be Someone",
@@ -878,20 +1014,20 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-115472/09-980587-MrJuan-Ultra%20Swing.mp3"
     },
     {
+      "title": "Android",
+      "artist": "BLACK BOX",
+      "style": "edm",
+      "duration": 297,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-457156/01-1889706-BLACK%20BOX-BLACK%20BOX%20-%20Android.mp3"
+    },
+    {
       "title": "Sleepyhead",
       "artist": "Complicated People",
       "style": "smooth",
       "duration": 212,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-155012/11-1303001-Complicated%20People-Sleepyhead.mp3"
-    },
-    {
-      "title": "Backbay Lounge",
-      "artist": "Kevin MacLeod",
-      "style": "smooth",
-      "duration": 267,
-      "bpm": 120,
-      "file": "Backbay Lounge.mp3"
     },
     {
       "title": "Travelogue",
@@ -910,12 +1046,76 @@ window.RADIO_CONFIG = {
       "url": "https://archive.org/download/jamendo-155012/13-1303005-Complicated%20People-Eye%20of%20the%20Hurricane.mp3"
     },
     {
+      "title": "Right Now (Original Mix)(Electro House)",
+      "artist": "Spencer Newton",
+      "style": "edm",
+      "duration": 300,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-186758/02-1674218-Spencer%20Newton-Spencer%20Newton%20-%20Right%20Now%20_Original%20Mix__Electro%20House_.mp3"
+    },
+    {
       "title": "Julie Come Down To The Water",
       "artist": "Complicated People",
       "style": "smooth",
       "duration": 208,
       "vocal": true,
       "url": "https://archive.org/download/jamendo-155012/14-1303008-Complicated%20People-Julie%20Come%20Down%20To%20The%20Water.mp3"
+    },
+    {
+      "title": "Miami ( Espanol Mix )",
+      "artist": "Hasenchat",
+      "style": "edm",
+      "duration": 330,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-146692/05-1223045-Hasenchat-26%20Miami%20_%20Espanol%20Mix%20_.mp3"
+    },
+    {
+      "title": "Source",
+      "artist": "Jake Evans Producer",
+      "style": "edm",
+      "duration": 236,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-143995/07-1197205-Jake%20Evans%20Producer-Source.mp3"
+    },
+    {
+      "title": "Millenium (Trance)",
+      "artist": "AlexZavesa",
+      "style": "edm",
+      "duration": 300,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-157924/03-1336310-AlexZavesa-AleXZavesa%20-%20Millenium%20_Trance_.mp3"
+    },
+    {
+      "title": "Pulsars Twins",
+      "artist": "Terepin",
+      "style": "edm",
+      "duration": 350,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-124936/03-1059233-Terepin-Pulsars%20Twins.mp3"
+    },
+    {
+      "title": "This Is Hard Style",
+      "artist": "DJ Frankie Holmes",
+      "style": "edm",
+      "duration": 231,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-153362/03-1286066-DJ%20Frankie%20Holmes-This%20Is%20Hard%20Style.mp3"
+    },
+    {
+      "title": "Storm",
+      "artist": "One Milk",
+      "style": "edm",
+      "duration": 216,
+      "vocal": false,
+      "url": "https://archive.org/download/jamendo-470388/03-1918529-One%20Milk-Storm.mp3"
+    },
+    {
+      "title": "Backbay Lounge",
+      "artist": "Kevin MacLeod",
+      "style": "smooth",
+      "duration": 267,
+      "bpm": 120,
+      "file": "Backbay Lounge.mp3"
     },
     {
       "title": "Cyberpunk",
@@ -1994,6 +2194,61 @@ window.RADIO_CONFIG = {
       "label": "Stefano Mazzola",
       "license": "CC BY-SA 3.0",
       "url": "https://archive.org/details/jamendo-144805"
+    },
+    {
+      "label": "Terepin",
+      "license": "CC BY-SA 3.0",
+      "url": "https://archive.org/details/jamendo-124936"
+    },
+    {
+      "label": "Emmanuel Gawd",
+      "license": "CC BY-ND 3.0",
+      "url": "https://archive.org/details/jamendo-526526"
+    },
+    {
+      "label": "DJ Frankie Holmes",
+      "license": "CC BY 3.0",
+      "url": "https://archive.org/details/jamendo-374500"
+    },
+    {
+      "label": "Christy Lamartine",
+      "license": "CC BY-SA 3.0",
+      "url": "https://archive.org/details/jamendo-169682"
+    },
+    {
+      "label": "Miss Tantrum",
+      "license": "CC BY-ND 3.0",
+      "url": "https://archive.org/details/jamendo-301744"
+    },
+    {
+      "label": "Alex Heat",
+      "license": "CC BY-SA 3.0",
+      "url": "https://archive.org/details/jamendo-111066"
+    },
+    {
+      "label": "Natural Killers",
+      "license": "CC BY 3.0",
+      "url": "https://archive.org/details/jamendo-245928"
+    },
+    {
+      "label": "DJ Frankie Holmes",
+      "license": "CC BY 3.0",
+      "url": "https://archive.org/details/jamendo-153362"
+    },
+    {
+      "label": "Steven Booth",
+      "license": "CC BY 3.0",
+      "url": "https://archive.org/details/jamendo-191661"
+    },
+    {
+      "label": "One Milk",
+      "license": "CC BY-SA 3.0",
+      "url": "https://archive.org/details/jamendo-470388"
+    },
+    {
+      "label": "Yuri V. Antonov",
+      "license": "CC BY-SA 3.0",
+      "url": "https://archive.org/details/jamendo-138238"
     }
   ],
   "crossfadeSec": 4.5
